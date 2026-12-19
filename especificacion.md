@@ -56,6 +56,6 @@ Notas de interpretación:
 | Limpiar | Rangos válidos | `mag` ≥ 4.0; `depth` ≥ 0; lat −18.5 a 0; lon −82 a −68 | OK |
 | Limpiar | Filtro Perú | Ningún registro sin "Peru" en `place` | OK |
 | Analizar | Estadísticas por pregunta | Valores en `outputs/` generados por el código | OK (10 CSV + `estadisticas.json`) |
-| Visualizar | Cada gráfico | Título, ejes con unidad y fuente "USGS" | Pendiente |
+| Visualizar | Cada gráfico | Título, ejes con unidad y fuente "USGS" | OK (4 PNG + 5 HTML en `outputs/graficos/`) |
 | Publicar | Página pública | Carga en la URL de GitHub Pages y solo usa `outputs/` | Pendiente |
 | Publicar | Repositorio | Público, con README, código y datos | Pendiente |

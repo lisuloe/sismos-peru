@@ -5,6 +5,16 @@
 **Etapa 2 — Obtención: verificada (19/12/2026).** CSV crudo en `data/raw/` con 6,938 filas y 22 columnas.
 **Etapa 3 — Limpieza: verificada (19/12/2026).** 6,938 → 5,849 registros en `data/clean/sismos_peru_clean.csv`.
 **Etapa 4 — Análisis: verificada (19/12/2026).** `analysis/03_analizar.py` genera 10 tablas CSV y `outputs/estadisticas.json`.
+**Etapa 5 — Visualización: verificada (19/12/2026).** `analysis/04_visualizar.py` genera 4 PNG (informe) y 5 HTML interactivos (página) en `outputs/graficos/`.
+
+## Gráficos
+| Gráfico | Pregunta | Archivos |
+| --- | --- | --- |
+| G1. Sismos por año con mediana, umbral IQR y los 3 años altos anotados | P1 | `g1_sismos_por_anio.png/.html` |
+| G2. Mapa de epicentros por zona (tamaño = magnitud) con los 15 M≥7 como estrellas | P2 y P4 | `g2_mapa_epicentros.png/.html` |
+| G3. Top 10 ciudades de referencia con su % del total y el % por zona | P2 | `g3_top10_ciudades.png/.html` |
+| G4. Barras al 100 % de clase de profundidad por zona + boxplot de profundidad | P3 | `g4_profundidad_por_zona.png/.html`, `g5_boxplot_profundidad.html` |
+| Tabla de los 15 sismos M≥7 | P4 | `p4_sismos_m7.csv` (se muestra en la página) |
 
 ## Resultados del análisis (generados por `03_analizar.py`)
 - **General:** 5,849 sismos M≥4 (14/01/2000–15/12/2026). Magnitud media 4.54, mediana 4.5, máx 8.4. Profundidad mediana 54.1 km. 87 % son de magnitud 4.0–4.9; 15 son M≥7.
@@ -60,8 +70,10 @@
 - Mezcla de escalas de magnitud (mayoría `mb`); 2026 llega al 15/12.
 - Catálogo USGS (internacional); el IGP puede registrar más sismos pequeños.
 
+| Visualización | `py analysis/04_visualizar.py` y revisión visual de cada PNG | Título, ejes con unidad y fuente en todos; sin textos superpuestos tras el ajuste | OK |
+
 ## Próximo paso
-Etapa 5 — Visualización: crear `analysis/04_visualizar.py` con los gráficos de P1–P4 (PNG para el informe y HTML de Plotly para la página).
+Etapa 6 — Publicación: `analysis/05_publicar.py` arma `docs/index.html` solo con lo que hay en `outputs/`; README; activar GitHub Pages y comprobar la URL pública.
 
 ## Registro de IA
 | Fecha | Qué se pidió | Qué hizo la IA | Qué se aceptó o cambió | Cómo se comprobó |
@@ -76,3 +88,4 @@ Etapa 5 — Visualización: crear `analysis/04_visualizar.py` con los gráficos 
 | 19/12/2026 | Etapa 3: limpieza | Escribió `02_limpiar.py` con 9 pasos registrados y comprobaciones con `assert` | La IA detectó en su propia revisión que los sismos con nombre propio ("2007 Pisco, Peru Earthquake") quedaban sin ciudad y corrigió la extracción. Hora local con UTC−5 fijo en lugar de zona horaria (en Windows requiere un paquete extra) | Se volvió a ejecutar: Arequipa y Pisco ahora tienen ciudad; conteos revisados a mano |
 | 19/12/2026 | Ver el código de P1 antes de implementarlo | Mostró el código y lo probó aparte; agregó la comprobación de réplicas (Haversine, 90 días, 300 km) | Con la regla del IQR, 2007 (345) no supera el umbral (365.2). La IA propuso dos caminos; **el usuario eligió mantener la regla del IQR** y mostrar los 3 años con más sismos como contexto, en lugar de cambiar el criterio para que entrara 2007 | Resultados de la prueba revisados por el usuario antes de escribir el script |
 | 19/12/2026 | Etapa 4: análisis completo | Escribió `03_analizar.py` (P1–P4) y corrigió la ventana de réplicas para que no se corte el 31/12 (2021: 7 en 90 días, 6 dentro del año). CSV en utf-8-sig para que Excel muestre las tildes | Aceptado | Ejecución completa; la suma del conteo anual da 5,849; P1 igual a la prueba |
+| 19/12/2026 | Etapa 5: gráficos | Escribió `04_visualizar.py` (Matplotlib para PNG, Plotly para HTML; kaleido para exportar el mapa a PNG). Paleta fija por zona y un solo tono para la profundidad | Al revisar las imágenes, la IA corrigió textos superpuestos (etiquetas de mediana y umbral en G1, subtítulo en G3, medianas fuera del borde en G4) | Revisión visual de los 4 PNG antes y después del ajuste; las cifras de los gráficos salen de `outputs/` |
