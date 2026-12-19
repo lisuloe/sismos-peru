@@ -1,0 +1,101 @@
+{
+  "registros_iniciales": 6938,
+  "registros_finales": 5849,
+  "registros_eliminados": 1089,
+  "columnas_finales": 22,
+  "nulos_iniciales_por_columna": {
+    "nst": 2557,
+    "gap": 1020,
+    "dmin": 3202,
+    "rms": 153,
+    "horizontalError": 3358,
+    "depthError": 1660,
+    "magError": 3194,
+    "magNst": 719
+  },
+  "paises_descartados": {
+    "Ecuador": 876,
+    "Brazil": 81,
+    "Chile": 56,
+    "Bolivia": 53,
+    "Otro": 23
+  },
+  "registros_con_ciudad_de_referencia": 5706,
+  "registros_con_descripcion_regional": 143,
+  "pasos": [
+    {
+      "paso": "1_tipos",
+      "descripcion": "Convierte 'time' a fecha UTC y las coordenadas, profundidad y magnitud a número (los valores inválidos quedan como nulos)",
+      "filas_antes": 6938,
+      "filas_despues": 6938,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "2_duplicados",
+      "descripcion": "Elimina sismos repetidos según 'id'",
+      "filas_antes": 6938,
+      "filas_despues": 6938,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "3_faltantes",
+      "descripcion": "Elimina filas sin fecha, coordenadas, profundidad, magnitud o lugar",
+      "filas_antes": 6938,
+      "filas_despues": 6938,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "4_tipo_evento",
+      "descripcion": "Conserva solo type == 'earthquake' (descarta explosiones de canteras u otros eventos)",
+      "filas_antes": 6938,
+      "filas_despues": 6938,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "5_formato_texto",
+      "descripcion": "Quita espacios extra en 'place' y pasa 'magType' a minúsculas",
+      "filas_antes": 6938,
+      "filas_despues": 6938,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "6_filtro_peru",
+      "descripcion": "Conserva los sismos cuyo 'place' menciona al Perú (incluye frontera y mar frente a la costa)",
+      "filas_antes": 6938,
+      "filas_despues": 5849,
+      "filas_eliminadas": 1089
+    },
+    {
+      "paso": "7_rangos",
+      "descripcion": "Magnitud >= 4.0, profundidad >= 0 km y coordenadas dentro del rectángulo de descarga",
+      "filas_antes": 5849,
+      "filas_despues": 5849,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "8_columnas",
+      "descripcion": "Descarta 8 columnas de calidad de localización con muchos nulos que no responden la pregunta",
+      "filas_antes": 5849,
+      "filas_despues": 5849,
+      "filas_eliminadas": 0
+    },
+    {
+      "paso": "9_derivadas",
+      "descripcion": "Crea fecha_local (UTC-5), anio, mes, localidad, zona, clase_profundidad y rango_magnitud",
+      "filas_antes": 5849,
+      "filas_despues": 5849,
+      "filas_eliminadas": 0
+    }
+  ],
+  "comprobaciones": {
+    "duplicados_por_id": 0,
+    "nulos_en_columnas_clave": 0,
+    "registros_sin_peru_en_place": 0,
+    "magnitud_min": 4.0,
+    "magnitud_max": 8.4,
+    "profundidad_min_km": 0.8,
+    "profundidad_max_km": 655.0,
+    "fecha_local_min": "2000-01-14 06:37:02.050000",
+    "fecha_local_max": "2026-12-15 21:43:53.043000"
+  }
+}

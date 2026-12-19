@@ -28,6 +28,28 @@
 - Todos `type = earthquake` y `status = reviewed`.
 - Conclusión: las columnas clave vienen completas. La limpieza consiste sobre todo en convertir tipos y formatos, filtrar el Perú, descartar las columnas de calidad y crear variables derivadas. Aun así, el script de limpieza comprueba cada regla y registra las filas en cada paso.
 
+## Resultado de la limpieza (etapa 3, `analysis/02_limpiar.py`)
+| Paso | Regla | Antes | Después | Eliminadas |
+| --- | --- | --- | --- | --- |
+| 1 | Tipos: `time` a fecha UTC; coordenadas, profundidad y magnitud a número | 6,938 | 6,938 | 0 |
+| 2 | Duplicados por `id` | 6,938 | 6,938 | 0 |
+| 3 | Faltantes en columnas clave | 6,938 | 6,938 | 0 |
+| 4 | Solo `type == earthquake` | 6,938 | 6,938 | 0 |
+| 5 | Formato de textos (`place`, `magType`) | 6,938 | 6,938 | 0 |
+| 6 | Filtro Perú en `place` | 6,938 | **5,849** | **1,089** (Ecuador 876, Brasil 81, Chile 56, Bolivia 53, otros 23) |
+| 7 | Rangos válidos | 5,849 | 5,849 | 0 |
+| 8 | Descarta 8 columnas de calidad | 5,849 | 5,849 | 0 (22 → 14 columnas originales) |
+| 9 | Variables derivadas | 5,849 | 5,849 | 0 |
+
+**Registros: 6,938 antes → 5,849 después.** Archivo: `data/clean/sismos_peru_clean.csv` (22 columnas: 14 originales y 8 derivadas). Detalle en `outputs/resumen_limpieza.json`.
+
+Comprobaciones: 0 duplicados, 0 nulos en columnas clave, 0 registros sin "Peru", magnitud 4.0–8.4, profundidad 0.8–655 km, fecha local del 14/01/2000 al 15/12/2026.
+
+Observaciones:
+- 5,706 sismos tienen ciudad de referencia (499 localidades distintas) y 143 solo tienen una descripción regional ("central Peru", "Peru-Ecuador border region"...).
+- Los sismos con nombre propio ("2007 Pisco, Peru Earthquake") se tratan para extraer su ciudad.
+- Algunas ciudades de referencia son centros poblados pequeños del nomenclátor del USGS (p. ej. "Alianza Cristiana", "Palca"), no capitales de departamento.
+
 ## Diccionario de variables (las que se usan)
 | Variable | Tipo | Significado | Unidad |
 | --- | --- | --- | --- |
@@ -42,7 +64,18 @@
 | `type` | texto | Tipo de evento | — |
 | `status` | texto | Revisado o automático | — |
 
-Variables derivadas: `fecha_local` (UTC−5), `anio`, `mes`, `localidad`, `pais`, `zona`, `clase_profundidad`.
+Variables derivadas (creadas en la limpieza):
+| Variable | Significado |
+| --- | --- |
+| `fecha_local` | Fecha y hora de Lima (UTC−5; el Perú no usa horario de verano) |
+| `anio`, `mes` | Año y mes según la fecha local |
+| `localidad` | Ciudad de referencia extraída de `place` ("Descripción regional" si no hay) |
+| `tiene_ciudad` | Verdadero si `place` trae ciudad de referencia |
+| `zona` | Norte (lat > −8°), Centro (−8° a −14°), Sur (< −14°) |
+| `clase_profundidad` | Superficial (< 70 km), Intermedio (70–300 km), Profundo (> 300 km) |
+| `rango_magnitud` | 4.0–4.9, 5.0–5.9, 6.0–6.9, 7.0 o más |
+
+`time` se renombra a `time_utc`.
 
 Columnas de calidad de localización (`nst`, `gap`, `dmin`, `rms`, `horizontalError`, `depthError`, `magError`, `magNst`): tienen muchos nulos (hasta 3,358) y no son necesarias para las preguntas; se descartan.
 

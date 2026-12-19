@@ -48,11 +48,11 @@ Notas de interpretación:
 ## Criterios de aceptación
 | Etapa | Comprobación | Resultado esperado | Estado |
 | --- | --- | --- | --- |
-| Obtener | El script descarga el CSV crudo y registra la fecha | Archivo en `data/raw/`, filas ≈ 6,900 | Pendiente |
-| Limpiar | Filas antes y después en `resumen_limpieza.json` | Números reportados y coherentes | Pendiente |
-| Limpiar | Duplicados por `id` | 0 | Pendiente |
-| Limpiar | Rangos válidos | `mag` ≥ 4.0; `depth` ≥ 0; lat −18.5 a 0; lon −82 a −68 | Pendiente |
-| Limpiar | Filtro Perú | Ningún registro sin "Peru" en `place` | Pendiente |
+| Obtener | El script descarga el CSV crudo y registra la fecha | Archivo en `data/raw/`, filas ≈ 6,900 | OK (6,938) |
+| Limpiar | Filas antes y después en `resumen_limpieza.json` | Números reportados y coherentes | OK (6,938 → 5,849) |
+| Limpiar | Duplicados por `id` | 0 | OK |
+| Limpiar | Rangos válidos | `mag` ≥ 4.0; `depth` ≥ 0; lat −18.5 a 0; lon −82 a −68 | OK |
+| Limpiar | Filtro Perú | Ningún registro sin "Peru" en `place` | OK |
 | Analizar | Estadísticas por pregunta | Valores en `outputs/` generados por el código | Pendiente |
 | Visualizar | Cada gráfico | Título, ejes con unidad y fuente "USGS" | Pendiente |
 | Publicar | Página pública | Carga en la URL de GitHub Pages y solo usa `outputs/` | Pendiente |
