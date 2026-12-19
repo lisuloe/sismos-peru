@@ -4,6 +4,14 @@
 **Etapa 1 — Pregunta y datos: verificada (19/12/2026).**
 **Etapa 2 — Obtención: verificada (19/12/2026).** CSV crudo en `data/raw/` con 6,938 filas y 22 columnas.
 **Etapa 3 — Limpieza: verificada (19/12/2026).** 6,938 → 5,849 registros en `data/clean/sismos_peru_clean.csv`.
+**Etapa 4 — Análisis: verificada (19/12/2026).** `analysis/03_analizar.py` genera 10 tablas CSV y `outputs/estadisticas.json`.
+
+## Resultados del análisis (generados por `03_analizar.py`)
+- **General:** 5,849 sismos M≥4 (14/01/2000–15/12/2026). Magnitud media 4.54, mediana 4.5, máx 8.4. Profundidad mediana 54.1 km. 87 % son de magnitud 4.0–4.9; 15 son M≥7.
+- **P1:** media de 216.6 sismos/año, mediana 217, desviación 85.1; Q1 161.5, Q3 243, IQR 81.5, **umbral 365.2**. **Solo 2001 es atípico** (526). Años más altos: 2001 (Arequipa M8.4, 33 km; 343 réplicas probables = 65.2 % del año; sin ellas 183), 2007 (345; Pisco M8.0, 39 km; 154 = 44.6 %; sin ellas 191), 2021 (299; Barranca-Loreto M7.5, 126 km; solo 6 = 2.0 %). Año mínimo: 2003 (103).
+- **P2:** Sur 3,333 (57.0 %), Centro 1,594 (27.3 %), Norte 922 (15.8 %). Top 10 ciudades = 25.2 % del total; 9 de 10 en el Sur (Palca 4.6 %, Atico 3.4 %, Santiago 2.8 %, Atiquipa 2.5 %...).
+- **P3:** profundidad mediana Norte 49.6 km, Centro 52.6 km, Sur 58.4 km. Superficiales: Norte 63.0 %, Centro 62.5 %, Sur 55.0 % (el Sur tiene más intermedios: 45 %). El Sur concentra más sismos M≥6 (32 de 65). Correlación profundidad–magnitud débil y negativa (Pearson −0.06, Spearman −0.14).
+- **P4:** 15 sismos M≥7: Sur 7, Centro 4, Norte 4. Por profundidad: 6 superficiales (todos en la costa sur-centro: Arequipa, Punta de Bombón, Pisco, Atiquipa ×3), 6 intermedios (selva norte y altiplano), 3 profundos (> 600 km, Iñapari).
 
 ## Decisiones confirmadas
 | Fecha | Decisión | Motivo |
@@ -43,8 +51,17 @@
 ## Preguntas abiertas
 - Ninguna. Las decisiones por defecto (incluir frontera, zonas por latitud) se mantienen al no haber objeción del usuario.
 
+| Análisis | `py analysis/03_analizar.py` | 10 CSV + JSON; conteo anual suma 5,849; P1 coincide con la prueba previa revisada por el usuario | OK |
+
+## Limitaciones identificadas
+- Réplicas probables por ventana fija (90 días, 300 km), no por un método formal de declustering.
+- Zonas por latitud: no separa costa, sierra y selva.
+- "Ciudad de referencia" = localidad más cercana según el USGS; algunos nombres son ambiguos ("Santiago", "San Juan").
+- Mezcla de escalas de magnitud (mayoría `mb`); 2026 llega al 15/12.
+- Catálogo USGS (internacional); el IGP puede registrar más sismos pequeños.
+
 ## Próximo paso
-Etapa 4 — Análisis: crear `analysis/03_analizar.py` con las estadísticas de P1–P4 y guardarlas en `outputs/`.
+Etapa 5 — Visualización: crear `analysis/04_visualizar.py` con los gráficos de P1–P4 (PNG para el informe y HTML de Plotly para la página).
 
 ## Registro de IA
 | Fecha | Qué se pidió | Qué hizo la IA | Qué se aceptó o cambió | Cómo se comprobó |
@@ -57,3 +74,5 @@ Etapa 4 — Análisis: crear `analysis/03_analizar.py` con las estadísticas de 
 | 19/12/2026 | Etapa 2: obtener los datos | Escribió `01_obtener.py` (urllib + pandas), lo ejecutó y perfiló el CSV crudo | Aceptado. Se cambió `endtime` a 2026-12-19 para incluir el 18/12 completo (es exclusivo) | Conteo igual a la API (6,938); revisión de duplicados, nulos y rangos |
 | 19/12/2026 | ¿El repositorio va al final? | Recomendó crearlo ya y hacer un commit por etapa; lo creó con Git y GitHub CLI | Aceptado | Repositorio visible en GitHub con los commits de las etapas 1 y 2 |
 | 19/12/2026 | Etapa 3: limpieza | Escribió `02_limpiar.py` con 9 pasos registrados y comprobaciones con `assert` | La IA detectó en su propia revisión que los sismos con nombre propio ("2007 Pisco, Peru Earthquake") quedaban sin ciudad y corrigió la extracción. Hora local con UTC−5 fijo en lugar de zona horaria (en Windows requiere un paquete extra) | Se volvió a ejecutar: Arequipa y Pisco ahora tienen ciudad; conteos revisados a mano |
+| 19/12/2026 | Ver el código de P1 antes de implementarlo | Mostró el código y lo probó aparte; agregó la comprobación de réplicas (Haversine, 90 días, 300 km) | Con la regla del IQR, 2007 (345) no supera el umbral (365.2). La IA propuso dos caminos; **el usuario eligió mantener la regla del IQR** y mostrar los 3 años con más sismos como contexto, en lugar de cambiar el criterio para que entrara 2007 | Resultados de la prueba revisados por el usuario antes de escribir el script |
+| 19/12/2026 | Etapa 4: análisis completo | Escribió `03_analizar.py` (P1–P4) y corrigió la ventana de réplicas para que no se corte el 31/12 (2021: 7 en 90 días, 6 dentro del año). CSV en utf-8-sig para que Excel muestre las tildes | Aceptado | Ejecución completa; la suma del conteo anual da 5,849; P1 igual a la prueba |

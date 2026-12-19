@@ -1,0 +1,4 @@
+﻿anio,sismos_del_anio,es_atipico,fecha_principal,magnitud_principal,profundidad_principal_km,ciudad_principal,zona_principal,replicas_probables_90d,replicas_probables_en_el_anio,pct_del_anio,sismos_sin_replicas,sigue_atipico_sin_replicas
+2001,526,True,23/06/2001,8.4,33.0,Arequipa,Sur,343,343,65.2,183,False
+2007,345,False,15/08/2007,8.0,39.0,Pisco,Centro,154,154,44.6,191,False
+2021,299,False,28/11/2021,7.5,126.0,Barranca,Norte,7,6,2.0,293,False

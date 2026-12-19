@@ -1,0 +1,16 @@
+﻿fecha_local,magnitud,profundidad_km,clase_profundidad,zona,localidad,place,latitude,longitude,id
+23/06/2001 15:33,8.4,33.0,Superficial (<70 km),Sur,Arequipa,"2001 Arequipa, Peru Earthquake",-16.265,-73.641,official20010623203314130_33
+07/07/2001 04:38,7.6,33.0,Superficial (<70 km),Sur,Punta de Bombón,"51 km SW of Punta de Bombón, Peru",-17.543,-72.077,usp000aj40
+25/09/2005 20:55,7.5,115.0,Intermedio (70-300 km),Norte,Yurimaguas,"39 km NW of Yurimaguas, Peru",-5.678,-76.398,usp000e09h
+15/08/2007 18:40,8.0,39.0,Superficial (<70 km),Centro,Pisco,"2007 Pisco, Peru Earthquake",-13.386,-76.603,usp000fjta
+24/08/2011 12:46,7.0,147.0,Intermedio (70-300 km),Norte,Contamana,"64 km ESE of Contamana, Peru",-7.641,-74.525,usp000j6z8
+25/09/2013 11:42,7.1,40.0,Superficial (<70 km),Sur,Atiquipa,"16 km WSW of Atiquipa, Peru",-15.8385,-74.5112,usb000jzma
+24/11/2015 17:45,7.6,606.21,Profundo (>300 km),Centro,Iñapari,"155 km WNW of Iñapari, Peru",-10.5372,-70.9437,us100040ww
+24/11/2015 17:50,7.6,620.56,Profundo (>300 km),Centro,Iñapari,"185 km WNW of Iñapari, Peru",-10.0598,-71.0184,us100040x6
+14/01/2018 04:18,7.1,39.0,Superficial (<70 km),Sur,Atiquipa,"37 km W of Atiquipa, Peru",-15.7675,-74.7092,us2000cjfy
+24/08/2018 04:04,7.1,630.0,Profundo (>300 km),Centro,Iñapari,"136 km W of Iñapari, Peru",-11.0355,-70.8284,us1000ggj4
+01/03/2019 03:50,7.0,267.0,Intermedio (70-300 km),Sur,Azángaro,"22 km NNE of Azángaro, Peru",-14.7131,-70.1546,us1000j96d
+26/05/2019 02:41,8.0,122.57,Intermedio (70-300 km),Norte,Descripción regional,2019 Northern Peru Earthquake,-5.8119,-75.2697,us60003sc0
+28/11/2021 05:52,7.5,126.0,Intermedio (70-300 km),Norte,Barranca,"43 km NNW of Barranca, Peru",-4.4667,-76.8126,us7000fxq2
+26/05/2022 07:02,7.2,236.0,Intermedio (70-300 km),Sur,Azángaro,"10 km W of Azángaro, Peru",-14.9076,-70.2924,us7000hcmn
+28/06/2024 00:36,7.2,24.0,Superficial (<70 km),Sur,Atiquipa,"10 km WSW of Atiquipa, Peru",-15.8277,-74.454,us6000n8tq

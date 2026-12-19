@@ -1,4 +1,4 @@
-"""
+﻿"""
 Etapa 3 - Limpieza de datos.
 
 Lee el CSV crudo de data/raw/ (sin modificarlo), aplica las reglas de
@@ -178,7 +178,7 @@ def main() -> None:
 
     ARCHIVO_CLEAN.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVO_RESUMEN.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(ARCHIVO_CLEAN, index=False, encoding="utf-8")
+    df.to_csv(ARCHIVO_CLEAN, index=False, encoding="utf-8-sig")  # utf-8-sig: Excel muestra bien las tildes
 
     # --- Comprobaciones finales (criterios de aceptación) -------------------
     comprobaciones = {

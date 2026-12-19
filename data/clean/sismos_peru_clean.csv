@@ -1,4 +1,4 @@
-id,fecha_local,time_utc,anio,mes,latitude,longitude,depth,clase_profundidad,mag,magType,rango_magnitud,place,localidad,tiene_ciudad,zona,type,status,net,updated,locationSource,magSource
+﻿id,fecha_local,time_utc,anio,mes,latitude,longitude,depth,clase_profundidad,mag,magType,rango_magnitud,place,localidad,tiene_ciudad,zona,type,status,net,updated,locationSource,magSource
 usp0009m4a,2000-01-14 06:37:02.050,2000-01-14 11:37:02.050000+00:00,2000,1,-7.978,-76.173,118.2,Intermedio (70-300 km),4.3,mb,4.0-4.9,"44 km ENE of Tocache, Peru",Tocache,True,Norte,earthquake,reviewed,us,2014-11-07T01:09:19.494Z,us,us
 usp0009m68,2000-01-15 14:51:28.990,2000-01-15 19:51:28.990000+00:00,2000,1,-5.232,-78.903,105.8,Intermedio (70-300 km),4.4,mb,4.0-4.9,"14 km SE of San Ignacio, Peru",San Ignacio,True,Norte,earthquake,reviewed,us,2014-11-07T01:09:19.780Z,us,us
 usp0009mby,2000-01-19 03:30:01.080,2000-01-19 08:30:01.080000+00:00,2000,1,-15.616,-75.132,33.0,Superficial (<70 km),5.4,mwc,5.0-5.9,"27 km S of San Juan, Peru",San Juan,True,Sur,earthquake,reviewed,us,2022-04-29T18:28:46.800Z,us,hrv

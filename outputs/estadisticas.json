@@ -1,0 +1,260 @@
+{
+  "fuente": "U.S. Geological Survey (USGS), catálogo ComCat",
+  "general": {
+    "total_sismos": 5849,
+    "periodo": "14/01/2000 - 15/12/2026",
+    "magnitud_media": 4.54,
+    "magnitud_mediana": 4.5,
+    "magnitud_max": 8.4,
+    "profundidad_media_km": 76.0,
+    "profundidad_mediana_km": 54.1,
+    "sismos_por_rango_magnitud": {
+      "4.0-4.9": 5075,
+      "5.0-5.9": 709,
+      "6.0-6.9": 50,
+      "7.0 o más": 15
+    }
+  },
+  "p1": {
+    "media_anual": 216.6,
+    "mediana_anual": 217.0,
+    "desviacion_anual": 85.1,
+    "q1": 161.5,
+    "q3": 243.0,
+    "iqr": 81.5,
+    "umbral_atipico": 365.2,
+    "anio_min": 2003,
+    "sismos_anio_min": 103,
+    "anios_atipicos": [
+      2001
+    ],
+    "anios_con_mas_sismos": [
+      {
+        "anio": 2001,
+        "sismos_del_anio": 526,
+        "es_atipico": true,
+        "fecha_principal": "23/06/2001",
+        "magnitud_principal": 8.4,
+        "profundidad_principal_km": 33.0,
+        "ciudad_principal": "Arequipa",
+        "zona_principal": "Sur",
+        "replicas_probables_90d": 343,
+        "replicas_probables_en_el_anio": 343,
+        "pct_del_anio": 65.2,
+        "sismos_sin_replicas": 183,
+        "sigue_atipico_sin_replicas": false
+      },
+      {
+        "anio": 2007,
+        "sismos_del_anio": 345,
+        "es_atipico": false,
+        "fecha_principal": "15/08/2007",
+        "magnitud_principal": 8.0,
+        "profundidad_principal_km": 39.0,
+        "ciudad_principal": "Pisco",
+        "zona_principal": "Centro",
+        "replicas_probables_90d": 154,
+        "replicas_probables_en_el_anio": 154,
+        "pct_del_anio": 44.6,
+        "sismos_sin_replicas": 191,
+        "sigue_atipico_sin_replicas": false
+      },
+      {
+        "anio": 2021,
+        "sismos_del_anio": 299,
+        "es_atipico": false,
+        "fecha_principal": "28/11/2021",
+        "magnitud_principal": 7.5,
+        "profundidad_principal_km": 126.0,
+        "ciudad_principal": "Barranca",
+        "zona_principal": "Norte",
+        "replicas_probables_90d": 7,
+        "replicas_probables_en_el_anio": 6,
+        "pct_del_anio": 2.0,
+        "sismos_sin_replicas": 293,
+        "sigue_atipico_sin_replicas": false
+      }
+    ],
+    "nota": "2026 llega hasta el 15/12/2026 (año casi completo)."
+  },
+  "p2": {
+    "por_zona": [
+      {
+        "zona": "Norte",
+        "sismos": 922,
+        "pct_del_total": 15.8
+      },
+      {
+        "zona": "Centro",
+        "sismos": 1594,
+        "pct_del_total": 27.3
+      },
+      {
+        "zona": "Sur",
+        "sismos": 3333,
+        "pct_del_total": 57.0
+      }
+    ],
+    "top10_ciudades": [
+      {
+        "localidad": "Palca",
+        "zona": "Sur",
+        "sismos": 269,
+        "pct_del_total": 4.6
+      },
+      {
+        "localidad": "Atico",
+        "zona": "Sur",
+        "sismos": 198,
+        "pct_del_total": 3.4
+      },
+      {
+        "localidad": "Santiago",
+        "zona": "Sur",
+        "sismos": 162,
+        "pct_del_total": 2.8
+      },
+      {
+        "localidad": "Atiquipa",
+        "zona": "Sur",
+        "sismos": 144,
+        "pct_del_total": 2.5
+      },
+      {
+        "localidad": "Paracas",
+        "zona": "Sur",
+        "sismos": 129,
+        "pct_del_total": 2.2
+      },
+      {
+        "localidad": "Alianza Cristiana",
+        "zona": "Norte",
+        "sismos": 129,
+        "pct_del_total": 2.2
+      },
+      {
+        "localidad": "Islay (Matarani)",
+        "zona": "Sur",
+        "sismos": 127,
+        "pct_del_total": 2.2
+      },
+      {
+        "localidad": "San Juan",
+        "zona": "Sur",
+        "sismos": 124,
+        "pct_del_total": 2.1
+      },
+      {
+        "localidad": "Mazo Cruz",
+        "zona": "Sur",
+        "sismos": 101,
+        "pct_del_total": 1.7
+      },
+      {
+        "localidad": "Pacocha",
+        "zona": "Sur",
+        "sismos": 90,
+        "pct_del_total": 1.5
+      }
+    ],
+    "pct_top10_del_total": 25.2,
+    "ciudades_distintas": 499,
+    "sismos_sin_ciudad": 143
+  },
+  "p3": {
+    "por_zona": [
+      {
+        "zona": "Norte",
+        "sismos": 922,
+        "profundidad_p25_km": 33.0,
+        "profundidad_mediana_km": 49.55,
+        "profundidad_p75_km": 110.01,
+        "magnitud_media": 4.59,
+        "magnitud_mediana": 4.5,
+        "sismos_m6_o_mas": 18
+      },
+      {
+        "zona": "Centro",
+        "sismos": 1594,
+        "profundidad_p25_km": 34.06,
+        "profundidad_mediana_km": 52.59,
+        "profundidad_p75_km": 105.16,
+        "magnitud_media": 4.55,
+        "magnitud_mediana": 4.5,
+        "sismos_m6_o_mas": 15
+      },
+      {
+        "zona": "Sur",
+        "sismos": 3333,
+        "profundidad_p25_km": 33.0,
+        "profundidad_mediana_km": 58.4,
+        "profundidad_p75_km": 122.4,
+        "magnitud_media": 4.53,
+        "magnitud_mediana": 4.4,
+        "sismos_m6_o_mas": 32
+      }
+    ],
+    "pct_clase_por_zona": [
+      {
+        "zona": "Norte",
+        "Superficial (<70 km)": 63.0,
+        "Intermedio (70-300 km)": 36.9,
+        "Profundo (>300 km)": 0.1
+      },
+      {
+        "zona": "Centro",
+        "Superficial (<70 km)": 62.5,
+        "Intermedio (70-300 km)": 36.0,
+        "Profundo (>300 km)": 1.4
+      },
+      {
+        "zona": "Sur",
+        "Superficial (<70 km)": 55.0,
+        "Intermedio (70-300 km)": 45.0,
+        "Profundo (>300 km)": 0.0
+      }
+    ],
+    "zona_con_mas_superficiales": "Norte",
+    "pct_superficiales_total": 58.3,
+    "correlacion_pearson_profundidad_magnitud": -0.062,
+    "correlacion_spearman_profundidad_magnitud": -0.142,
+    "magnitud_por_clase_profundidad": [
+      {
+        "clase_profundidad": "Superficial (<70 km)",
+        "size": 3411,
+        "median": 4.5,
+        "mean": 4.58
+      },
+      {
+        "clase_profundidad": "Intermedio (70-300 km)",
+        "size": 2414,
+        "median": 4.4,
+        "mean": 4.49
+      },
+      {
+        "clase_profundidad": "Profundo (>300 km)",
+        "size": 24,
+        "median": 4.45,
+        "mean": 4.94
+      }
+    ]
+  },
+  "p4": {
+    "total_m7": 15,
+    "m7_por_zona": {
+      "Norte": 4,
+      "Centro": 4,
+      "Sur": 7
+    },
+    "m7_por_clase_profundidad": {
+      "Superficial (<70 km)": 6,
+      "Intermedio (70-300 km)": 6,
+      "Profundo (>300 km)": 3
+    },
+    "m7_mas_fuerte": {
+      "fecha_local": "23/06/2001 15:33",
+      "magnitud": 8.4,
+      "localidad": "Arequipa"
+    }
+  }
+}
