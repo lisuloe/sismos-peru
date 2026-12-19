@@ -1,4 +1,4 @@
-# Sismos en el Perú, 2000–2026
+﻿# Sismos en el Perú, 2000–2026
 
 **Página con los resultados:** https://lisuloe.github.io/sismos-peru/
 
@@ -49,6 +49,7 @@ data/clean/      CSV limpio generado por 02_limpiar.py
 analysis/        01_obtener.py → 02_limpiar.py → 03_analizar.py → 04_visualizar.py → 05_publicar.py
 outputs/         tablas (CSV/JSON) y gráficos (PNG para el informe, HTML interactivos)
 docs/            página publicada en GitHub Pages (generada por 05_publicar.py): una vista por sección con pestañas
+informe/         informe del trabajo final (generado por 06_informe.py) y guion del video
 especificacion.md, datos.md, AGENTS.md, memory.md   documentación del proyecto
 ```
 
@@ -62,6 +63,7 @@ py analysis/02_limpiar.py     # limpieza: data/clean/ y outputs/resumen_limpieza
 py analysis/03_analizar.py    # estadísticas de P1–P4 en outputs/
 py analysis/04_visualizar.py  # gráficos en outputs/graficos/
 py analysis/05_publicar.py    # página web en docs/
+py analysis/06_informe.py     # informe en informe/ (HTML y PDF con Microsoft Edge)
 ```
 
 Volver a ejecutar `01_obtener.py` descarga el catálogo actualizado; el USGS puede revisar algunos eventos, así que los conteos podrían variar ligeramente.
@@ -70,4 +72,4 @@ Volver a ejecutar `01_obtener.py` descarga el catálogo actualizado; el USGS pue
 Python 3.14 con pandas, NumPy, Matplotlib, Plotly y kaleido. El proyecto se estructuró con la skill [inicia-tu-proyecto-datos](https://github.com/santiagozevallosq/inicia-tu-proyecto) y se desarrolló con apoyo de Claude Code, avanzando y revisando una etapa a la vez (registro en [`memory.md`](memory.md)). Publicación con GitHub Pages.
 
 ---
-Luis Rodríguez Ruiz · Trabajo final · Fundamentos de Ciencia de Datos · ISIL · 2026-20
+Luis Leoncio Rodríguez Ruiz · Trabajo final · Fundamentos de Ciencia de Datos · ISIL · 2026-20

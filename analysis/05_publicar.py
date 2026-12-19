@@ -1,4 +1,4 @@
-"""
+﻿"""
 Etapa 6 - Publicación.
 
 Arma la página web estática en docs/ usando SOLO lo que generaron los
@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 OUTPUTS = RAIZ / "outputs"
 DOCS = RAIZ / "docs"
 
-AUTOR = "Luis Rodríguez Ruiz"
+AUTOR = "Luis Leoncio Rodríguez Ruiz"
 CURSO = "Fundamentos de Ciencia de Datos · ISIL · 2026-20"
 URL_REPO = "https://github.com/lisuloe/sismos-peru"
 URL_API = "https://earthquake.usgs.gov/fdsnws/event/1/"

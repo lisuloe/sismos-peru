@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Sismos en el Perú, 2000–2026 · Informe del trabajo final</title>
+<style>
+@page { size: A4; margin: 2cm 2.1cm 2cm;
+  @bottom-right { content: counter(page); font: 9pt "Segoe UI", sans-serif; color: #475266; } }
+@page :first { @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1c2533; margin: 0; }
+h1, h2, h3 { color: #10233f; line-height: 1.2; }
+h2 { font-size: 15pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #10233f; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+a { color: #0f4a96; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+li { margin-bottom: 3pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 4pt 0 8pt; break-inside: avoid; }
+th, td { border-bottom: 0.6pt solid #dfe5ee; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
+thead th { background: #f2f5f9; color: #10233f; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+figure { margin: 6pt 0 8pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 8.5pt; color: #475266; text-align: left; margin-top: 2pt; }
+code { font-family: Consolas, monospace; font-size: 9pt; }
+.pendiente { background: #fff3cd; padding: 0 3pt; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; align-items: start; }
+.enlaces td:first-child { width: 32%; font-weight: 600; color: #10233f; }
+/* Carátula */
+.caratula { height: 25.5cm; display: flex; flex-direction: column; break-after: page; }
+.caratula .inst { font-size: 11pt; letter-spacing: .02em; color: #475266; }
+.caratula h1 { font-size: 28pt; margin: 3.2cm 0 8pt; letter-spacing: -0.02em; }
+.caratula .sub { font-size: 13pt; color: #1c2533; margin: 0 0 18pt; max-width: 15cm; text-align: left; }
+.caratula svg { width: 100%; height: auto; margin: 6pt 0 0; }
+.caratula .traza { fill: none; stroke: #10233f; stroke-width: 1.1; }
+.caratula .base, .caratula .marca { stroke: #b8c2d1; stroke-width: 1; }
+.caratula .anio { font-size: 12px; fill: #475266; text-anchor: middle; }
+.caratula .pico { fill: #f47230; }
+.caratula .nota-pico { font-size: 12px; fill: #10233f; font-weight: 600; }
+.caratula table { margin-top: auto; font-size: 11pt; width: 100%; }
+.caratula th { width: 4.2cm; color: #10233f; font-weight: 600; }
+.caratula th, .caratula td { padding: 5pt 4pt; }
+</style></head><body>
+
+<section class="caratula">
+  <div class="inst">ISIL · Trabajo final</div>
+  <h1>Sismos en el Perú, 2000–2026</h1>
+  <p class="sub">Dónde, con qué frecuencia y con qué intensidad ocurren los sismos de magnitud 4 o más,
+  y qué zonas concentran la mayor actividad. Análisis del catálogo del USGS con Python.</p>
+  <svg class="sismograma" viewBox="0 0 1000 168" role="img" aria-label="Sismograma de los sismos de magnitud 4 o más en el Perú por mes, de 2000-01 a 2026-12. Picos: jun 2001 · Arequipa M8.4 · 225 sismos en el mes; ago 2007 · Pisco M8.0 · 152 sismos en el mes."><line x1="14" y1="78" x2="986" y2="78" class="base"/><polyline points="14.0,78 13.2,75.7 14.8,79.9 16.3,74.6 17.8,80.8 19.3,74.6 20.8,80.8 22.3,74.3 23.8,81.0 25.3,76.0 26.8,79.6 28.3,75.4 29.8,80.1 31.3,76.0 32.8,79.6 34.3,73.2 35.8,82.0 37.3,74.9 38.8,80.6 40.3,76.3 41.8,79.4 43.3,76.0 44.8,79.6 46.3,76.6 47.9,79.2 49.4,76.6 50.9,79.2 52.4,72.9 53.9,82.2 55.4,75.2 56.9,80.3 58.4,74.9 59.9,80.6 61.4,74.0 62.9,81.3 64.4,14.0 65.9,130.5 67.4,38.5 68.9,110.4 70.4,69.8 71.9,84.8 73.4,73.4 74.9,81.7 76.4,73.4 77.9,81.7 79.5,72.9 81.0,82.2 82.5,70.9 84.0,83.8 85.5,74.3 87.0,81.0 88.5,74.3 90.0,81.0 91.5,74.0 93.0,81.3 94.5,73.4 96.0,81.7 97.5,75.2 99.0,80.3 100.5,74.3 102.0,81.0 103.5,74.3 105.0,81.0 106.5,74.9 108.0,80.6 109.5,75.2 111.0,80.3 112.6,73.4 114.1,81.7 115.6,73.4 117.1,81.7 118.6,73.2 120.1,82.0 121.6,74.9 123.1,80.6 124.6,76.8 126.1,79.0 127.6,76.0 129.1,79.6 130.6,76.8 132.1,79.0 133.6,74.9 135.1,80.6 136.6,75.2 138.1,80.3 139.6,75.2 141.1,80.3 142.6,75.2 144.2,80.3 145.7,75.2 147.2,80.3 148.7,75.4 150.2,80.1 151.7,76.3 153.2,79.4 154.7,74.9 156.2,80.6 157.7,75.2 159.2,80.3 160.7,76.3 162.2,79.4 163.7,75.4 165.2,80.1 166.7,75.2 168.2,80.3 169.7,73.7 171.2,81.5 172.7,75.4 174.2,80.1 175.7,75.2 177.3,80.3 178.8,75.2 180.3,80.3 181.8,75.4 183.3,80.1 184.8,74.6 186.3,80.8 187.8,76.6 189.3,79.2 190.8,74.0 192.3,81.3 193.8,75.4 195.3,80.1 196.8,74.9 198.3,80.6 199.8,72.0 201.3,82.9 202.8,74.6 204.3,80.8 205.8,73.2 207.3,82.0 208.9,74.6 210.4,80.8 211.9,72.0 213.4,82.9 214.9,70.9 216.4,83.8 217.9,73.7 219.4,81.5 220.9,68.0 222.4,86.2 223.9,71.7 225.4,83.1 226.9,73.2 228.4,82.0 229.9,72.3 231.4,82.7 232.9,74.3 234.4,81.0 235.9,74.6 237.4,80.8 238.9,75.7 240.4,79.9 242.0,73.2 243.5,82.0 245.0,74.3 246.5,81.0 248.0,74.6 249.5,80.8 251.0,75.2 252.5,80.3 254.0,72.9 255.5,82.2 257.0,72.9 258.5,82.2 260.0,73.2 261.5,82.0 263.0,75.2 264.5,80.3 266.0,74.3 267.5,81.0 269.0,73.2 270.5,82.0 272.0,74.6 273.6,80.8 275.1,72.3 276.6,82.7 278.1,74.3 279.6,81.0 281.1,73.4 282.6,81.7 284.1,74.6 285.6,80.8 287.1,34.8 288.6,113.5 290.1,68.9 291.6,85.5 293.1,70.3 294.6,84.3 296.1,73.7 297.6,81.5 299.1,73.4 300.6,81.7 302.1,75.2 303.6,80.3 305.1,74.6 306.7,80.8 308.2,73.2 309.7,82.0 311.2,74.9 312.7,80.6 314.2,73.7 315.7,81.5 317.2,73.7 318.7,81.5 320.2,74.6 321.7,80.8 323.2,74.6 324.7,80.8 326.2,75.2 327.7,80.3 329.2,72.9 330.7,82.2 332.2,74.6 333.7,80.8 335.2,73.2 336.7,82.0 338.3,76.0 339.8,79.6 341.3,74.6 342.8,80.8 344.3,75.2 345.8,80.3 347.3,74.9 348.8,80.6 350.3,73.4 351.8,81.7 353.3,74.6 354.8,80.8 356.3,76.0 357.8,79.6 359.3,74.3 360.8,81.0 362.3,75.7 363.8,79.9 365.3,76.0 366.8,79.6 368.3,74.3 369.8,81.0 371.4,76.8 372.9,79.0 374.4,75.7 375.9,79.9 377.4,75.4 378.9,80.1 380.4,73.7 381.9,81.5 383.4,73.7 384.9,81.5 386.4,74.6 387.9,80.8 389.4,74.6 390.9,80.8 392.4,76.0 393.9,79.6 395.4,74.9 396.9,80.6 398.4,73.2 399.9,82.0 401.4,73.4 403.0,81.7 404.5,73.4 406.0,81.7 407.5,75.4 409.0,80.1 410.5,76.8 412.0,79.0 413.5,75.7 415.0,79.9 416.5,75.2 418.0,80.3 419.5,75.2 421.0,80.3 422.5,76.3 424.0,79.4 425.5,72.3 427.0,82.7 428.5,73.7 430.0,81.5 431.5,75.4 433.0,80.1 434.5,74.9 436.1,80.6 437.6,68.3 439.1,85.9 440.6,72.0 442.1,82.9 443.6,75.2 445.1,80.3 446.6,76.3 448.1,79.4 449.6,73.4 451.1,81.7 452.6,73.4 454.1,81.7 455.6,73.7 457.1,81.5 458.6,72.3 460.1,82.7 461.6,73.7 463.1,81.5 464.6,71.7 466.1,83.1 467.7,74.0 469.2,81.3 470.7,73.4 472.2,81.7 473.7,75.4 475.2,80.1 476.7,72.6 478.2,82.4 479.7,73.2 481.2,82.0 482.7,73.4 484.2,81.7 485.7,73.7 487.2,81.5 488.7,73.4 490.2,81.7 491.7,74.6 493.2,80.8 494.7,72.6 496.2,82.4 497.7,73.4 499.2,81.7 500.8,71.2 502.3,83.6 503.8,73.2 505.3,82.0 506.8,72.9 508.3,82.2 509.8,70.9 511.3,83.8 512.8,71.2 514.3,83.6 515.8,71.7 517.3,83.1 518.8,73.2 520.3,82.0 521.8,75.4 523.3,80.1 524.8,70.3 526.3,84.3 527.8,74.0 529.3,81.3 530.8,73.2 532.3,82.0 533.9,73.2 535.4,82.0 536.9,71.7 538.4,83.1 539.9,73.2 541.4,82.0 542.9,74.0 544.4,81.3 545.9,70.6 547.4,84.1 548.9,71.2 550.4,83.6 551.9,72.9 553.4,82.2 554.9,74.0 556.4,81.3 557.9,74.3 559.4,81.0 560.9,70.3 562.4,84.3 563.9,72.0 565.5,82.9 567.0,73.2 568.5,82.0 570.0,72.6 571.5,82.4 573.0,72.3 574.5,82.7 576.0,72.9 577.5,82.2 579.0,71.2 580.5,83.6 582.0,73.7 583.5,81.5 585.0,69.5 586.5,85.0 588.0,70.6 589.5,84.1 591.0,68.6 592.5,85.7 594.0,72.0 595.5,82.9 597.0,70.6 598.6,84.1 600.1,72.6 601.6,82.4 603.1,72.9 604.6,82.2 606.1,72.0 607.6,82.9 609.1,73.2 610.6,82.0 612.1,70.3 613.6,84.3 615.1,72.6 616.6,82.4 618.1,71.5 619.6,83.4 621.1,72.3 622.6,82.7 624.1,70.6 625.6,84.1 627.1,73.2 628.6,82.0 630.2,72.0 631.7,82.9 633.2,71.2 634.7,83.6 636.2,72.0 637.7,82.9 639.2,73.4 640.7,81.7 642.2,71.7 643.7,83.1 645.2,72.3 646.7,82.7 648.2,70.9 649.7,83.8 651.2,72.9 652.7,82.2 654.2,73.2 655.7,82.0 657.2,72.6 658.7,82.4 660.2,71.7 661.7,83.1 663.3,69.5 664.8,85.0 666.3,73.7 667.8,81.5 669.3,75.4 670.8,80.1 672.3,72.3 673.8,82.7 675.3,72.6 676.8,82.4 678.3,72.3 679.8,82.7 681.3,75.2 682.8,80.3 684.3,74.9 685.8,80.6 687.3,70.9 688.8,83.8 690.3,71.5 691.8,83.4 693.3,74.6 694.9,80.8 696.4,72.9 697.9,82.2 699.4,72.3 700.9,82.7 702.4,72.9 703.9,82.2 705.4,72.9 706.9,82.2 708.4,73.7 709.9,81.5 711.4,69.5 712.9,85.0 714.4,74.0 715.9,81.3 717.4,76.0 718.9,79.6 720.4,72.6 721.9,82.4 723.4,73.4 724.9,81.7 726.4,73.7 728.0,81.5 729.5,74.6 731.0,80.8 732.5,72.3 734.0,82.7 735.5,73.7 737.0,81.5 738.5,74.3 740.0,81.0 741.5,74.3 743.0,81.0 744.5,73.2 746.0,82.0 747.5,70.0 749.0,84.5 750.5,75.2 752.0,80.3 753.5,69.8 755.0,84.8 756.5,73.2 758.0,82.0 759.6,74.0 761.1,81.3 762.6,69.5 764.1,85.0 765.6,73.2 767.1,82.0 768.6,72.9 770.1,82.2 771.6,72.6 773.1,82.4 774.6,71.7 776.1,83.1 777.6,71.5 779.1,83.4 780.6,69.5 782.1,85.0 783.6,67.2 785.1,86.9 786.6,72.6 788.1,82.4 789.6,69.5 791.1,85.0 792.7,69.5 794.2,85.0 795.7,71.5 797.2,83.4 798.7,70.9 800.2,83.8 801.7,72.6 803.2,82.4 804.7,72.0 806.2,82.9 807.7,71.7 809.2,83.1 810.7,75.2 812.2,80.3 813.7,70.6 815.2,84.1 816.7,73.2 818.2,82.0 819.7,71.5 821.2,83.4 822.7,72.9 824.3,82.2 825.8,71.2 827.3,83.6 828.8,72.6 830.3,82.4 831.8,73.4 833.3,81.7 834.8,63.5 836.3,89.9 837.8,73.7 839.3,81.5 840.8,72.0 842.3,82.9 843.8,71.7 845.3,83.1 846.8,73.2 848.3,82.0 849.8,69.5 851.3,85.0 852.8,73.4 854.3,81.7 855.8,71.5 857.4,83.4 858.9,70.3 860.4,84.3 861.9,72.6 863.4,82.4 864.9,72.9 866.4,82.2 867.9,73.2 869.4,82.0 870.9,74.3 872.4,81.0 873.9,74.0 875.4,81.3 876.9,73.2 878.4,82.0 879.9,73.7 881.4,81.5 882.9,70.0 884.4,84.5 885.9,71.5 887.4,83.4 889.0,72.3 890.5,82.7 892.0,69.2 893.5,85.2 895.0,71.5 896.5,83.4 898.0,68.6 899.5,85.7 901.0,71.5 902.5,83.4 904.0,73.7 905.5,81.5 907.0,73.4 908.5,81.7 910.0,73.7 911.5,81.5 913.0,74.6 914.5,80.8 916.0,73.7 917.5,81.5 919.0,71.7 920.5,83.1 922.1,70.3 923.6,84.3 925.1,72.0 926.6,82.9 928.1,70.6 929.6,84.1 931.1,74.3 932.6,81.0 934.1,71.7 935.6,83.1 937.1,72.6 938.6,82.4 940.1,70.9 941.6,83.8 943.1,74.0 944.6,81.3 946.1,73.7 947.6,81.5 949.1,72.3 950.6,82.7 952.1,72.9 953.7,82.2 955.2,73.4 956.7,81.7 958.2,72.3 959.7,82.7 961.2,72.9 962.7,82.2 964.2,74.3 965.7,81.0 967.2,74.3 968.7,81.0 970.2,72.6 971.7,82.4 973.2,71.2 974.7,83.6 976.2,73.7 977.7,81.5 979.2,74.0 980.7,81.3 982.2,70.9 983.7,83.8 985.2,76.8 986.8,79.0 986.0,78" class="traza" pathLength="1"/><line x1="14.0" y1="146" x2="14.0" y2="152" class="marca"/><text x="14.0" y="164" class="anio">2000</text><line x1="194.6" y1="146" x2="194.6" y2="152" class="marca"/><text x="194.6" y="164" class="anio">2005</text><line x1="375.1" y1="146" x2="375.1" y2="152" class="marca"/><text x="375.1" y="164" class="anio">2010</text><line x1="555.7" y1="146" x2="555.7" y2="152" class="marca"/><text x="555.7" y="164" class="anio">2015</text><line x1="736.2" y1="146" x2="736.2" y2="152" class="marca"/><text x="736.2" y="164" class="anio">2020</text><line x1="916.8" y1="146" x2="916.8" y2="152" class="marca"/><text x="916.8" y="164" class="anio">2025</text><circle cx="65.2" cy="14.0" r="3.5" class="pico"/><text x="74.2" y="18.0" text-anchor="start" class="nota-pico">jun 2001 · Arequipa M8.4 · 225 sismos en el mes</text><circle cx="287.8" cy="34.8" r="3.5" class="pico"/><text x="296.8" y="38.8" text-anchor="start" class="nota-pico">ago 2007 · Pisco M8.0 · 152 sismos en el mes</text></svg>
+  <table>
+    <tr><th>Curso</th><td>Fundamentos de Ciencia de Datos</td></tr>
+    <tr><th>NRC</th><td>3000</td></tr>
+    <tr><th>Título del trabajo</th><td>Sismos en el Perú, 2000–2026: análisis del catálogo del USGS</td></tr>
+    <tr><th>Docente</th><td>Eddy Santiago Zevallos Quispe</td></tr>
+    <tr><th>Estudiante</th><td>Luis Leoncio Rodríguez Ruiz</td></tr>
+    <tr><th>Periodo</th><td>2026-20</td></tr>
+    <tr><th>Fecha</th><td>19 de diciembre de 2026</td></tr>
+  </table>
+</section>
+
+<h2>1. Pregunta, datos y alcance</h2>
+<p><b>Pregunta principal.</b> ¿Dónde, con qué frecuencia y con qué intensidad ocurren los sismos de
+magnitud 4 o más en el Perú entre 2000 y 2026, y qué zonas concentran la mayor actividad?</p>
+<p><b>Para quién y qué decisión apoya.</b> El resultado está pensado para quienes gestionan el riesgo de
+desastres (INDECI, gobiernos regionales y municipales) y para colegios y empresas que planifican
+simulacros o infraestructura. Les ayuda a decidir <b>en qué zonas priorizar la preparación</b> según la
+frecuencia, la magnitud y la profundidad de los sismos registrados.</p>
+<p><b>Preguntas de análisis.</b></p>
+<table><thead><tr><th>#</th><th>Pregunta</th><th>Cálculo</th><th>Gráfico</th></tr></thead><tbody>
+<tr><td>P1</td><td>¿La cantidad anual de sismos es estable o hay años atípicos? ¿Qué sismo principal explica cada pico?</td><td>Conteo anual, media, mediana, regla Q3 + 1.5·IQR, réplicas probables</td><td>Barras por año (Fig. 1)</td></tr>
+<tr><td>P2</td><td>¿Qué zonas y ciudades de referencia concentran más sismos, y cuál es su porcentaje del total?</td><td>Conteo y % por zona y por ciudad</td><td>Mapa y top 10 (Fig. 2 y 3)</td></tr>
+<tr><td>P3</td><td>¿Qué tan profundos y fuertes son los sismos en cada zona, y en cuál predominan los superficiales?</td><td>% por clase de profundidad, medianas, correlación</td><td>Barras al 100 % y boxplot (Fig. 4)</td></tr>
+<tr><td>P4</td><td>¿Dónde y a qué profundidad ocurrieron los sismos de magnitud 7 o más?</td><td>Conteo por zona y clase de profundidad</td><td>Corte de profundidad (Fig. 5)</td></tr>
+</tbody></table>
+<p><b>Fuente y obtención.</b> Los datos provienen del catálogo ComCat del Servicio Geológico de los Estados
+Unidos (USGS), consultado mediante su API pública FDSN Event Web Service. El script
+<code>01_obtener.py</code> descargó el 19/12/2026 todos los sismos de magnitud 4 o más entre el 01/01/2000 y
+el 18/12/2026 dentro de un rectángulo que cubre el Perú (latitud −18.5° a 0°, longitud −82° a −68°). Se
+obtuvieron 6,938 registros con 22 columnas.</p>
+<p><b>Permiso de uso.</b> Los datos del USGS son de dominio público: no requieren cuenta ni pago y pueden
+usarse citando la fuente. No contienen datos personales.</p>
+<p><b>Variables principales.</b> Fecha y hora del sismo (UTC, convertida a hora de Lima), latitud y longitud
+del epicentro, profundidad (km), magnitud y tipo de magnitud, y lugar de referencia (texto del USGS, por
+ejemplo "16 km WSW of Atiquipa, Peru"). A partir de ellas se crearon la <b>zona</b> por latitud (Norte
+&gt; −8°, Centro −8° a −14°, Sur &lt; −14°), la <b>clase de profundidad</b> (superficial &lt; 70 km,
+intermedio 70–300 km, profundo &gt; 300 km) y la <b>ciudad de referencia</b> (la localidad del texto del USGS).</p>
+<p><b>Alcance.</b> Es un análisis descriptivo del periodo 14/01/2000 - 15/12/2026. No busca predecir sismos ni
+estimar el riesgo de cada ciudad.</p>
+
+<h2>2. Procesamiento y análisis</h2>
+<h3>Limpieza</h3>
+<p>El script <code>02_limpiar.py</code> aplica nueve pasos y registra las filas antes y después de cada uno.
+El archivo pasó de <b>6,938 a 5,849
+registros</b>. Los datos llegaron sin duplicados ni faltantes en las columnas clave; la reducción viene
+del paso 6, que quita los 1,089 sismos de países vecinos que caen dentro
+del rectángulo (Ecuador 876, Brasil 81, Chile 56, Bolivia 53, otros 23).</p>
+<table><thead><tr><th class="n">#</th><th>Paso</th><th class="n">Antes</th><th class="n">Después</th></tr></thead>
+<tbody><tr><td class='n'>1</td><td>Convierte &#x27;time&#x27; a fecha UTC y las coordenadas, profundidad y magnitud a número (los valores inválidos quedan como nulos)</td><td class='n'>6,938</td><td class='n'>6,938</td></tr><tr><td class='n'>2</td><td>Elimina sismos repetidos según &#x27;id&#x27;</td><td class='n'>6,938</td><td class='n'>6,938</td></tr><tr><td class='n'>3</td><td>Elimina filas sin fecha, coordenadas, profundidad, magnitud o lugar</td><td class='n'>6,938</td><td class='n'>6,938</td></tr><tr><td class='n'>4</td><td>Conserva solo type == &#x27;earthquake&#x27; (descarta explosiones de canteras u otros eventos)</td><td class='n'>6,938</td><td class='n'>6,938</td></tr><tr><td class='n'>5</td><td>Quita espacios extra en &#x27;place&#x27; y pasa &#x27;magType&#x27; a minúsculas</td><td class='n'>6,938</td><td class='n'>6,938</td></tr><tr><td class='n'>6</td><td>Conserva los sismos cuyo &#x27;place&#x27; menciona al Perú (incluye frontera y mar frente a la costa)</td><td class='n'>6,938</td><td class='n'>5,849</td></tr><tr><td class='n'>7</td><td>Magnitud &gt;= 4.0, profundidad &gt;= 0 km y coordenadas dentro del rectángulo de descarga</td><td class='n'>5,849</td><td class='n'>5,849</td></tr><tr><td class='n'>8</td><td>Descarta 8 columnas de calidad de localización con muchos nulos que no responden la pregunta</td><td class='n'>5,849</td><td class='n'>5,849</td></tr><tr><td class='n'>9</td><td>Crea fecha_local (UTC-5), anio, mes, localidad, zona, clase_profundidad y rango_magnitud</td><td class='n'>5,849</td><td class='n'>5,849</td></tr></tbody></table>
+<p>Al final, el script comprueba con <code>assert</code> que no haya duplicados ni nulos en las columnas
+clave, que todas las magnitudes estén entre 4.0 y
+8.4 y que todos los registros mencionen al Perú.</p>
+
+<h3>Cálculos</h3>
+<p><code>03_analizar.py</code> calcula estadísticas descriptivas: conteos y porcentajes por año, zona y
+ciudad; media, mediana, desviación estándar, cuartiles y rango intercuartílico; y la correlación de
+Pearson y Spearman entre profundidad y magnitud. La magnitud media es 4.54 (mediana
+4.5, máxima 8.4) y la profundidad mediana,
+54.1 km. Para explicar los picos de P1, el script cuenta las
+<b>réplicas probables</b>: los sismos a menos de 300 km del sismo principal en los 90 días siguientes
+(distancia de Haversine).</p>
+
+<h3>Visualizaciones e interpretación</h3>
+<figure><img src="../outputs/graficos/g1_sismos_por_anio.png" style="width:100%" alt="P1. Sismos por año, con la mediana y el umbral de año atípico."><figcaption><b>Figura 1.</b> P1. Sismos por año, con la mediana y el umbral de año atípico. Fuente: USGS. Elaboración propia.</figcaption></figure>
+<p><b>P1.</b> La cantidad anual es estable: mediana de 217 sismos por año (media
+216.6, desviación estándar 85.1). Con la regla
+Q3 + 1.5·IQR (umbral 365.2) <b>solo 2001 es atípico</b>, con
+526 sismos: el 65.2% fueron réplicas probables del
+terremoto de Arequipa (M8.4). Los siguientes años
+más altos son 2007 (345; Pisco,
+M8.0, 44.6% de réplicas) y 2021
+(299; un sismo profundo de 126 km con
+solo 2.0% de réplicas).</p>
+
+<div class="dos">
+<figure><img src="../outputs/graficos/g2_mapa_epicentros.png" style="width:100%" alt="P2 y P4. Epicentros por zona; las estrellas son los sismos de magnitud 7 o más."><figcaption><b>Figura 2.</b> P2 y P4. Epicentros por zona; las estrellas son los sismos de magnitud 7 o más. Fuente: USGS. Elaboración propia.</figcaption></figure>
+<div>
+<figure><img src="../outputs/graficos/g3_top10_ciudades.png" style="width:100%" alt="P2. Las 10 ciudades de referencia con más sismos."><figcaption><b>Figura 3.</b> P2. Las 10 ciudades de referencia con más sismos. Fuente: USGS. Elaboración propia.</figcaption></figure>
+<p><b>P2.</b> La zona <b>Sur concentra el 57.0%</b> de los sismos, seguida del
+Centro (27.3%) y el Norte (15.8%). Los
+epicentros dibujan la costa, donde la placa de Nazca se hunde bajo la Sudamericana. Las 10 ciudades de
+referencia con más sismos suman el 25.2% del total; 9 están en el Sur
+y la primera es Palca (269 sismos).</p>
+</div>
+</div>
+
+<figure><img src="../outputs/graficos/g4_profundidad_por_zona.png" style="width:100%" alt="P3. Clase de profundidad por zona (izquierda) y distribución de la profundidad (derecha)."><figcaption><b>Figura 4.</b> P3. Clase de profundidad por zona (izquierda) y distribución de la profundidad (derecha). Fuente: USGS. Elaboración propia.</figcaption></figure>
+<p><b>P3.</b> Los sismos superficiales predominan en el Norte (63.0%) y el Centro
+(62.5%). El Sur tiene más sismos intermedios (45.0%) y la mayor
+profundidad mediana (58.4 km frente a
+49.5 km en el Norte). La magnitud mediana es similar en las tres
+zonas (entre 4.4 y 4.5) y la correlación entre profundidad y
+magnitud es débil (Pearson -0.06; Spearman
+-0.14).</p>
+
+<figure><img src="../outputs/graficos/g6_perfil_profundidad.png" style="width:92%" alt="P4. Corte de profundidad por zona: longitud (de oeste a este) y profundidad."><figcaption><b>Figura 5.</b> P4. Corte de profundidad por zona: longitud (de oeste a este) y profundidad. Fuente: USGS. Elaboración propia.</figcaption></figure>
+<p><b>P4.</b> Hubo 15 sismos de magnitud 7 o más: 7 en el Sur,
+4 en el Centro y 4 en el Norte;
+6 superficiales, 6 intermedios y
+3 profundos. El corte muestra que en las tres zonas los sismos se hacen
+más profundos hacia el este: los M≥7 superficiales están del lado de la costa (Arequipa, Punta de Bombón, Pisco, Atiquipa),
+los intermedios más al interior y los profundos, de más de 600 km, en Iñapari.</p>
+
+<h3>Herramientas</h3>
+<p>Lenguaje <b>Python 3.14</b> con <b>pandas</b> y NumPy (limpieza y cálculos), <b>Matplotlib</b> (gráficos
+para este informe), <b>Plotly</b> (gráficos interactivos de la página) y kaleido (exportar el mapa). El
+desarrollo se hizo con el agente de programación <b>Claude Code</b>, usando la skill
+<b>inicia-tu-proyecto-datos</b> para los archivos de arranque (<code>especificacion.md</code>,
+<code>datos.md</code>, <code>AGENTS.md</code>, <code>memory.md</code>), la skill <b>Impeccable</b> para el
+diseño de la página y una guía de visualización de datos para la paleta de colores. Con el navegador
+integrado de Claude Code (MCP) se revisó la página publicada. El código se versionó con Git, se subió a
+GitHub con GitHub CLI y la página se publicó con GitHub Pages.</p>
+
+<h2>3. Hallazgos y limitaciones</h2>
+<ol>
+<li><b>El Sur es la zona con más sismos, aunque no concentra la mayoría de los más fuertes.</b> Tiene el
+57.0% de los sismos y 9 de las 10 ciudades de referencia con más
+sismos. En los sismos fuertes su peso es menor: 7 de los 15 M≥7 y
+32 de los 65 M≥6, cerca de la mitad.</li>
+<li><b>Los dos años con más sismos coinciden con grandes terremotos superficiales y sus réplicas.</b> Las
+réplicas probables de Arequipa 2001 (M8.4)
+y Pisco 2007 (M8.0) son el
+65% y el 45% de los sismos de su año. Tras el sismo
+profundo de 2021 (126 km) fueron solo el
+2%. Fuera de esos picos, el conteo anual es más alto desde 2013
+(mediana de 239 sismos por año frente a 158 en
+2000–2012); podría deberse a cambios en la detección, y este
+análisis no permite confirmarlo.</li>
+<li><b>La costa centro-sur es la prioridad para la preparación.</b> Frente a Ica y Arequipa
+(Arequipa, Punta de Bombón, Pisco, Atiquipa) ocurrieron los 6 sismos M≥7 superficiales del periodo, y los dos más
+fuertes dejaron más de un centenar de réplicas cada uno (343 y
+154 réplicas probables). El Norte tiene la mayor proporción de
+sismos superficiales (63.0%), pero ninguno de ellos llegó a magnitud 7.</li>
+</ol>
+<h3>Limitaciones</h3>
+<ul>
+<li><b>La detección cambia con el tiempo.</b> Desde 2013 el catálogo registra más sismos
+por año. Podría deberse a cambios en la detección, pero este análisis no permite confirmarlo: la proporción de
+sismos pequeños (M&lt;4.3) no aumentó (25.8% antes y
+24.6% después). Comparar años distintos puede tener ese sesgo.</li>
+<li><b>Las réplicas se estiman con una ventana fija</b> (90 días y 300 km), no con un método formal de
+separación de réplicas (<i>declustering</i>): la relación entre un pico y su sismo principal es una asociación.</li>
+<li><b>Las zonas se definen solo por latitud</b> y no distinguen costa, sierra y selva: por ejemplo,
+Iñapari, en la selva del sureste, queda en el Centro.</li>
+<li><b>La ciudad de referencia es la localidad más cercana según el USGS</b>, no la ciudad afectada. En los
+sismos en el mar es un pueblo costero, y algunos nombres se repiten: San Juan
+aparece en las tres zonas.</li>
+<li><b>El catálogo tiene límites.</b> El USGS es internacional y el Instituto Geofísico del Perú (IGP)
+registra más sismos pequeños. Las magnitudes mezclan escalas (la mayoría <i>mb</i>) y 2026 llega solo hasta
+el 15/12.</li>
+<li><b>27 años es poco para los grandes sismos.</b> Solo hubo 15 de magnitud 7 o más, y
+los terremotos grandes se repiten en escalas de décadas o siglos.</li>
+<li><b>Se mide la amenaza, no el riesgo.</b> No se considera dónde vive la gente, el tipo de suelo ni la
+calidad de las construcciones. Además, el análisis describe el pasado y no predice sismos.</li>
+</ul>
+<h3>Consideración ética</h3>
+<p>Un análisis de sismos puede generar alarma o una falsa tranquilidad si se comunica mal. Por eso los
+resultados se presentan sin alarmismo, citando la fuente, y aclarando dos cosas. Primero, una ciudad de
+referencia con muchos sismos no es necesariamente un lugar más peligroso para vivir, y señalarla así
+estigmatizaría a esa comunidad. Segundo, que una zona tenga menos sismos registrados no significa que esté
+libre de riesgo: Lima, por ejemplo, es la ciudad más poblada del país. Los datos son públicos, no contienen
+información personal, y el uso de IA en el proyecto queda declarado.</p>
+
+<h2>4. Aprendizaje del curso y aporte de la IA</h2>
+<p><b>Contribución del curso.</b> El curso me dio el recorrido completo de un proyecto de datos
+(obtener, limpiar, analizar, visualizar y publicar) y el criterio para cada etapa: revisar tipos, faltantes
+y duplicados antes de analizar; registrar cuántos registros quedan después de cada paso; usar estadísticas
+descriptivas robustas como la mediana y el rango intercuartílico para identificar años atípicos; elegir el
+gráfico según la pregunta, con título, ejes y fuente; y publicar el trabajo en un repositorio ordenado con
+README, para que otra persona pueda revisarlo y reproducirlo.</p>
+<p><b>Un aporte específico de la IA.</b> Antes de escribir el análisis de P1 pedí ver el código. La IA
+propuso marcar como atípicos los años por encima de Q3 + 1.5·IQR y comprobar si los picos se explicaban por
+réplicas. Con esa regla, 2007 (345 sismos) no superaba el umbral
+(365.2), aunque fue el año del terremoto de Pisco. La IA
+ofreció dos caminos: cambiar el criterio para que 2007 entrara, o mantener la regla.</p>
+<p><b>Qué acepté y qué modifiqué.</b> Decidí <b>mantener la regla del IQR</b> y mostrar los tres años con
+más sismos como contexto, porque cambiar el criterio para obtener el resultado esperado no sería correcto.
+También reescribí los hallazgos y las limitaciones con mis palabras; la IA revisó cada cifra contra los datos
+y acepté tres ajustes, por ejemplo presentar la "mejor detección" desde 2013 como una
+posibilidad no confirmada, porque la proporción de sismos pequeños no aumentó.</p>
+<p><b>Cómo comprobé que el resultado era correcto.</b> Verifiqué que la descarga tuviera los mismos
+6,938 registros que reporta la API y que la suma del conteo anual diera
+5,849, igual al total limpio. Al revisar las réplicas de 2021 vimos que la
+ventana de 90 días se cortaba el 31 de diciembre; se corrigió para buscar en todo el catálogo
+(7 réplicas en 90 días, 6 dentro del
+año). Todo el proceso quedó registrado en <code>memory.md</code>, con lo que pidió el usuario, lo que hizo la
+IA, lo que se aceptó o cambió y cómo se comprobó.</p>
+
+<h2>5. Enlaces del proyecto</h2>
+<table class="enlaces">
+<tr><td>Repositorio de GitHub (código y datos)</td><td><a href="https://github.com/lisuloe/sismos-peru">https://github.com/lisuloe/sismos-peru</a></td></tr>
+<tr><td>Página publicada con los resultados</td><td><a href="https://lisuloe.github.io/sismos-peru/">https://lisuloe.github.io/sismos-peru/</a></td></tr>
+</table>
+<p><b>Referencia.</b> U.S. Geological Survey. (2026). <i>Earthquake catalog (ComCat), FDSN Event Web
+Service</i> [Conjunto de datos]. <a href="https://earthquake.usgs.gov/fdsnws/event/1/">https://earthquake.usgs.gov/fdsnws/event/1/</a></p>
+
+<h2 style="break-before: page">Anexo. Video de presentación</h2>
+<p>Enlace del video: <span class='pendiente'>[pegar aquí el enlace del video]</span></p>
+</body></html>
