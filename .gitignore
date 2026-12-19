@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Editor y sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
