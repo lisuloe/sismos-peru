@@ -38,7 +38,7 @@ def num(valor, decimales=0) -> str:
 
 def iframe(nombre: str, alto: int, titulo: str) -> str:
     return (f'<iframe src="graficos/{nombre}" title="{escape(titulo)}" '
-            f'loading="lazy" style="height:{alto}px"></iframe>')
+            f'loading="lazy" scrolling="no" style="height:{alto}px"></iframe>')
 
 
 def tabla_limpieza(resumen: dict) -> str:

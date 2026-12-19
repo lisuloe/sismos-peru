@@ -6,6 +6,7 @@
 **Etapa 3 — Limpieza: verificada (19/12/2026).** 6,938 → 5,849 registros en `data/clean/sismos_peru_clean.csv`.
 **Etapa 4 — Análisis: verificada (19/12/2026).** `analysis/03_analizar.py` genera 10 tablas CSV y `outputs/estadisticas.json`.
 **Etapa 5 — Visualización: verificada (19/12/2026).** `analysis/04_visualizar.py` genera 4 PNG (informe) y 5 HTML interactivos (página) en `outputs/graficos/`.
+**Etapa 6 — Publicación: verificada (19/12/2026).** Página: https://lisuloe.github.io/sismos-peru/ · Repositorio: https://github.com/lisuloe/sismos-peru
 
 ## Gráficos
 | Gráfico | Pregunta | Archivos |
@@ -72,8 +73,13 @@
 
 | Visualización | `py analysis/04_visualizar.py` y revisión visual de cada PNG | Título, ejes con unidad y fuente en todos; sin textos superpuestos tras el ajuste | OK |
 
+| Publicación | `py analysis/05_publicar.py` genera `docs/` solo desde `outputs/` | `index.html`, `estilos.css` y 5 gráficos copiados | OK |
+| Publicación | GitHub Pages (rama `main`, carpeta `/docs`) | Build `built` | OK |
+| Publicación | Acceso sin sesión (petición HTTP sin credenciales, equivale a incógnito) | Página, mapa y repositorio responden 200 | OK |
+| Publicación | Revisión visual en navegador a 1366 px | Gráficos de Plotly cargan; se quitó la barra de desplazamiento interna de los iframes | OK |
+
 ## Próximo paso
-Etapa 6 — Publicación: `analysis/05_publicar.py` arma `docs/index.html` solo con lo que hay en `outputs/`; README; activar GitHub Pages y comprobar la URL pública.
+Etapa 7 — Informe PDF (5–6 páginas, 5 apartados + carátula) y guion del video de 2–3 minutos.
 
 ## Registro de IA
 | Fecha | Qué se pidió | Qué hizo la IA | Qué se aceptó o cambió | Cómo se comprobó |
@@ -89,3 +95,4 @@ Etapa 6 — Publicación: `analysis/05_publicar.py` arma `docs/index.html` solo 
 | 19/12/2026 | Ver el código de P1 antes de implementarlo | Mostró el código y lo probó aparte; agregó la comprobación de réplicas (Haversine, 90 días, 300 km) | Con la regla del IQR, 2007 (345) no supera el umbral (365.2). La IA propuso dos caminos; **el usuario eligió mantener la regla del IQR** y mostrar los 3 años con más sismos como contexto, en lugar de cambiar el criterio para que entrara 2007 | Resultados de la prueba revisados por el usuario antes de escribir el script |
 | 19/12/2026 | Etapa 4: análisis completo | Escribió `03_analizar.py` (P1–P4) y corrigió la ventana de réplicas para que no se corte el 31/12 (2021: 7 en 90 días, 6 dentro del año). CSV en utf-8-sig para que Excel muestre las tildes | Aceptado | Ejecución completa; la suma del conteo anual da 5,849; P1 igual a la prueba |
 | 19/12/2026 | Etapa 5: gráficos | Escribió `04_visualizar.py` (Matplotlib para PNG, Plotly para HTML; kaleido para exportar el mapa a PNG). Paleta fija por zona y un solo tono para la profundidad | Al revisar las imágenes, la IA corrigió textos superpuestos (etiquetas de mediana y umbral en G1, subtítulo en G3, medianas fuera del borde en G4) | Revisión visual de los 4 PNG antes y después del ajuste; las cifras de los gráficos salen de `outputs/` |
+| 19/12/2026 | Etapa 6: página, README y GitHub Pages | Escribió `05_publicar.py` (los textos se arman con las cifras de `estadisticas.json`), el README y activó Pages con la API de GitHub | Al leer la página, la IA corrigió un rango de magnitud invertido ("4.5–4.4"), un total que faltaba ("32 de los 65 M≥6") y suavizó dos hallazgos que afirmaban más de lo que muestran los datos. Quitó la barra de desplazamiento de los gráficos incrustados | Página y repositorio abiertos sin sesión (HTTP 200) y revisados en el navegador |

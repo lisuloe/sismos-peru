@@ -57,5 +57,5 @@ Notas de interpretación:
 | Limpiar | Filtro Perú | Ningún registro sin "Peru" en `place` | OK |
 | Analizar | Estadísticas por pregunta | Valores en `outputs/` generados por el código | OK (10 CSV + `estadisticas.json`) |
 | Visualizar | Cada gráfico | Título, ejes con unidad y fuente "USGS" | OK (4 PNG + 5 HTML en `outputs/graficos/`) |
-| Publicar | Página pública | Carga en la URL de GitHub Pages y solo usa `outputs/` | Pendiente |
-| Publicar | Repositorio | Público, con README, código y datos | Pendiente |
+| Publicar | Página pública | Carga en la URL de GitHub Pages y solo usa `outputs/` | OK (https://lisuloe.github.io/sismos-peru/) |
+| Publicar | Repositorio | Público, con README, código y datos | OK (https://github.com/lisuloe/sismos-peru) |
