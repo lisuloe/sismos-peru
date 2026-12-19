@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sismos en el Perú, 2000–2026 · Análisis del catálogo USGS</title>
+<meta name="description" content="Dónde, con qué frecuencia y con qué intensidad ocurren los sismos de magnitud 4 o más en el Perú (2000–2026).">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="portada">
+  <div class="contenedor">
+    <p class="antetitulo">Proyecto de ciencia de datos · Fundamentos de Ciencia de Datos · ISIL · 2026-20</p>
+    <h1>Sismos en el Perú, 2000–2026</h1>
+    <p class="pregunta">¿Dónde, con qué frecuencia y con qué intensidad ocurren los sismos de
+    magnitud 4 o más en el Perú, y qué zonas concentran la mayor actividad?</p>
+    <div class="cifras">
+      <div><span>5,849</span>sismos de magnitud ≥ 4 analizados</div>
+      <div><span>57%</span>ocurrieron en la zona Sur</div>
+      <div><span>15</span>sismos de magnitud 7 o más</div>
+      <div><span>2001</span>único año atípico (Arequipa M8.4)</div>
+    </div>
+  </div>
+</header>
+
+<nav class="indice"><div class="contenedor">
+  <a href="#datos">Datos</a><a href="#limpieza">Limpieza</a><a href="#p1">P1 Años</a>
+  <a href="#p2">P2 Zonas</a><a href="#p3">P3 Profundidad</a><a href="#p4">P4 M≥7</a>
+  <a href="#hallazgos">Hallazgos</a><a href="#metodo">Método</a>
+</div></nav>
+
+<main class="contenedor">
+
+<section id="datos">
+  <h2>Pregunta, usuarios y datos</h2>
+  <p><b>Para quién:</b> responsables de gestión del riesgo de desastres (INDECI, gobiernos regionales
+  y municipales), directores de colegios y empresas que planifican simulacros o infraestructura.
+  <b>Decisión que apoya:</b> en qué zonas priorizar la preparación (simulacros, señalización y revisión
+  de edificaciones) según la frecuencia, la magnitud y la profundidad de los sismos registrados.</p>
+  <p><b>Fuente:</b> catálogo de sismos <a href="https://earthquake.usgs.gov/fdsnws/event/1/">ComCat del Servicio Geológico de los
+  Estados Unidos (USGS)</a>, descargado con un script de Python desde su API pública el 19/12/2026.
+  Los datos son de dominio público, no requieren cuenta ni pago y no contienen datos personales.
+  Periodo: 14/01/2000 - 15/12/2026. Variables principales: fecha y hora, latitud, longitud,
+  profundidad (km), magnitud y lugar de referencia.</p>
+</section>
+
+<section id="limpieza">
+  <h2>Limpieza de los datos</h2>
+  <p>El archivo descargado tenía <b>6,938 registros</b>; tras la limpieza
+  quedaron <b>5,849</b>. Los datos del USGS llegan sin duplicados ni
+  faltantes en las columnas clave; la principal reducción viene de quitar los
+  1,089 sismos de países vecinos que caen dentro del rectángulo de descarga.</p>
+  <div class='tabla'><table><thead><tr><th>#</th><th>Paso de limpieza</th><th class='n'>Antes</th><th class='n'>Después</th><th class='n'>Eliminadas</th></tr></thead><tbody><tr><td>1</td><td>Convierte &#x27;time&#x27; a fecha UTC y las coordenadas, profundidad y magnitud a número (los valores inválidos quedan como nulos)</td><td class='n'>6,938</td><td class='n'>6,938</td><td class='n'>0</td></tr><tr><td>2</td><td>Elimina sismos repetidos según &#x27;id&#x27;</td><td class='n'>6,938</td><td class='n'>6,938</td><td class='n'>0</td></tr><tr><td>3</td><td>Elimina filas sin fecha, coordenadas, profundidad, magnitud o lugar</td><td class='n'>6,938</td><td class='n'>6,938</td><td class='n'>0</td></tr><tr><td>4</td><td>Conserva solo type == &#x27;earthquake&#x27; (descarta explosiones de canteras u otros eventos)</td><td class='n'>6,938</td><td class='n'>6,938</td><td class='n'>0</td></tr><tr><td>5</td><td>Quita espacios extra en &#x27;place&#x27; y pasa &#x27;magType&#x27; a minúsculas</td><td class='n'>6,938</td><td class='n'>6,938</td><td class='n'>0</td></tr><tr><td>6</td><td>Conserva los sismos cuyo &#x27;place&#x27; menciona al Perú (incluye frontera y mar frente a la costa)</td><td class='n'>6,938</td><td class='n'>5,849</td><td class='n'>1,089</td></tr><tr><td>7</td><td>Magnitud &gt;= 4.0, profundidad &gt;= 0 km y coordenadas dentro del rectángulo de descarga</td><td class='n'>5,849</td><td class='n'>5,849</td><td class='n'>0</td></tr><tr><td>8</td><td>Descarta 8 columnas de calidad de localización con muchos nulos que no responden la pregunta</td><td class='n'>5,849</td><td class='n'>5,849</td><td class='n'>0</td></tr><tr><td>9</td><td>Crea fecha_local (UTC-5), anio, mes, localidad, zona, clase_profundidad y rango_magnitud</td><td class='n'>5,849</td><td class='n'>5,849</td><td class='n'>0</td></tr></tbody></table></div>
+</section>
+
+<section id="p1">
+  <h2>P1. ¿La cantidad anual de sismos es estable o hay años atípicos?</h2>
+  <iframe src="graficos/g1_sismos_por_anio.html" title="Sismos por año" loading="lazy" style="height:520px"></iframe>
+  <div class="lectura">
+    <p>El número de sismos por año es bastante estable: mediana de <b>217</b>
+    y media de 216.6 (desviación estándar 85.1).
+    Con la regla del rango intercuartílico (Q3 + 1.5·IQR = 365.2),
+    <b>solo 2001 es un año atípico</b>.</p>
+    <ul>
+      <li><b>2001</b> (526 sismos): el principal fue el de <b>Arequipa</b> (M8.4, 23/06/2001, 33 km de profundidad). En los 90 días siguientes hubo 343 sismos a menos de 300 km (65.2% del año); sin ellos, el año habría tenido 183.</li>
+      <li><b>2007</b> (345 sismos): el principal fue el de <b>Pisco</b> (M8.0, 15/08/2007, 39 km de profundidad). En los 90 días siguientes hubo 154 sismos a menos de 300 km (44.6% del año); sin ellos, el año habría tenido 191. No supera el umbral: es un año alto, no atípico.</li><li><b>2021</b> (299 sismos): el principal fue el de <b>Barranca</b> (M7.5, 28/11/2021, 126 km de profundidad). En los 90 días siguientes hubo 6 sismos a menos de 300 km (2.0% del año); sin ellos, el año habría tenido 293. No supera el umbral: es un año alto, no atípico.</li>
+    </ul>
+    <p>Los picos de 2001 y 2007 se explican en gran parte por las réplicas
+    de un terremoto grande y superficial. El de 2021 fue profundo y casi no tuvo réplicas:
+    ese año fue alto por la suma de muchos sismos moderados.</p>
+  </div>
+</section>
+
+<section id="p2">
+  <h2>P2. ¿Qué zonas y ciudades de referencia concentran más sismos?</h2>
+  <iframe src="graficos/g2_mapa_epicentros.html" title="Mapa de epicentros" loading="lazy" style="height:760px"></iframe>
+  <iframe src="graficos/g3_top10_ciudades.html" title="Top 10 ciudades de referencia" loading="lazy" style="height:500px"></iframe>
+  <div class="lectura">
+    <p>La zona <b>Sur concentra el 57.0%</b> de los sismos
+    (3,333), seguida del Centro (27.3%)
+    y el Norte (15.8%). Las 10 ciudades de referencia con más sismos
+    suman el 25.2% del total y <b>9 de ellas están en el Sur</b>.
+    En el mapa, los epicentros dibujan la costa: es la zona donde la placa de Nazca se hunde bajo
+    la Sudamericana.</p>
+    <p class="nota">La "ciudad de referencia" es la localidad más cercana que asigna el USGS, no
+    necesariamente la ciudad afectada. Zonas por latitud del epicentro: Norte (&gt; −8°),
+    Centro (−8° a −14°) y Sur (&lt; −14°).</p>
+  </div>
+</section>
+
+<section id="p3">
+  <h2>P3. ¿Qué tan profundos y fuertes son los sismos en cada zona?</h2>
+  <iframe src="graficos/g4_profundidad_por_zona.html" title="Clase de profundidad por zona" loading="lazy" style="height:440px"></iframe>
+  <iframe src="graficos/g5_boxplot_profundidad.html" title="Profundidad por zona" loading="lazy" style="height:480px"></iframe>
+  <div class="lectura">
+    <p>Los sismos superficiales (menos de 70 km) predominan en el <b>Norte
+    (63.0%)</b> y el <b>Centro
+    (62.5%)</b>. El Sur tiene más sismos intermedios
+    (45.0%) y la mayor profundidad mediana
+    (58 km frente a 50 km
+    en el Norte) y además concentra más sismos de magnitud 6 o más
+    (32 de 65).
+    La magnitud mediana es similar en las tres zonas (entre 4.4 y 4.5).</p>
+    <p class="nota">Dato secundario: la correlación entre profundidad y magnitud es débil
+    (Pearson -0.06; Spearman
+    -0.14); la profundidad casi no anticipa la fuerza de un sismo.</p>
+  </div>
+</section>
+
+<section id="p4">
+  <h2>P4. ¿Dónde y a qué profundidad ocurrieron los sismos de magnitud 7 o más?</h2>
+  <p>Se registraron <b>15 sismos de magnitud 7 o más</b> (estrellas negras en el mapa de P2):
+  7 en el Sur, 4 en el Centro y
+  4 en el Norte. Por profundidad, 6
+  fueron superficiales, 6 intermedios y
+  3 profundos. <b>Todos los superficiales ocurrieron
+  frente a la costa centro-sur</b> (Arequipa, Punta de Bombón, Pisco, Atiquipa).</p>
+  <div class='tabla'><table><thead><tr><th>Fecha (hora de Lima)</th><th class='n'>Magnitud</th><th class='n'>Profundidad (km)</th><th>Clase</th><th>Zona</th><th>Ubicación (USGS)</th></tr></thead><tbody><tr><td>23/06/2001</td><td class='n'><b>8.4</b></td><td class='n'>33</td><td>Superficial</td><td>Sur</td><td>2001 Arequipa, Peru Earthquake</td></tr><tr><td>07/07/2001</td><td class='n'><b>7.6</b></td><td class='n'>33</td><td>Superficial</td><td>Sur</td><td>51 km SW of Punta de Bombón, Peru</td></tr><tr><td>25/09/2005</td><td class='n'><b>7.5</b></td><td class='n'>115</td><td>Intermedio</td><td>Norte</td><td>39 km NW of Yurimaguas, Peru</td></tr><tr><td>15/08/2007</td><td class='n'><b>8.0</b></td><td class='n'>39</td><td>Superficial</td><td>Centro</td><td>2007 Pisco, Peru Earthquake</td></tr><tr><td>24/08/2011</td><td class='n'><b>7.0</b></td><td class='n'>147</td><td>Intermedio</td><td>Norte</td><td>64 km ESE of Contamana, Peru</td></tr><tr><td>25/09/2013</td><td class='n'><b>7.1</b></td><td class='n'>40</td><td>Superficial</td><td>Sur</td><td>16 km WSW of Atiquipa, Peru</td></tr><tr><td>24/11/2015</td><td class='n'><b>7.6</b></td><td class='n'>606</td><td>Profundo</td><td>Centro</td><td>155 km WNW of Iñapari, Peru</td></tr><tr><td>24/11/2015</td><td class='n'><b>7.6</b></td><td class='n'>621</td><td>Profundo</td><td>Centro</td><td>185 km WNW of Iñapari, Peru</td></tr><tr><td>14/01/2018</td><td class='n'><b>7.1</b></td><td class='n'>39</td><td>Superficial</td><td>Sur</td><td>37 km W of Atiquipa, Peru</td></tr><tr><td>24/08/2018</td><td class='n'><b>7.1</b></td><td class='n'>630</td><td>Profundo</td><td>Centro</td><td>136 km W of Iñapari, Peru</td></tr><tr><td>01/03/2019</td><td class='n'><b>7.0</b></td><td class='n'>267</td><td>Intermedio</td><td>Sur</td><td>22 km NNE of Azángaro, Peru</td></tr><tr><td>26/05/2019</td><td class='n'><b>8.0</b></td><td class='n'>123</td><td>Intermedio</td><td>Norte</td><td>2019 Northern Peru Earthquake</td></tr><tr><td>28/11/2021</td><td class='n'><b>7.5</b></td><td class='n'>126</td><td>Intermedio</td><td>Norte</td><td>43 km NNW of Barranca, Peru</td></tr><tr><td>26/05/2022</td><td class='n'><b>7.2</b></td><td class='n'>236</td><td>Intermedio</td><td>Sur</td><td>10 km W of Azángaro, Peru</td></tr><tr><td>28/06/2024</td><td class='n'><b>7.2</b></td><td class='n'>24</td><td>Superficial</td><td>Sur</td><td>10 km WSW of Atiquipa, Peru</td></tr></tbody></table></div>
+</section>
+
+<section id="hallazgos">
+  <h2>Hallazgos</h2>
+  <ol class="hallazgos">
+    <li><b>El Sur es la zona más activa.</b> Concentra el 57.0% de los sismos,
+    9 de las 10 ciudades de referencia con más sismos, 7 de los
+    15 sismos M≥7 y 32 de los 65 sismos M≥6.</li>
+    <li><b>Los dos años más altos se explican por terremotos grandes y superficiales.</b> Las réplicas
+    probables de Arequipa 2001 y Pisco 2007
+    representan el 65% y el 45% de los sismos de su año;
+    las del sismo profundo de 2021, solo el 2%.</li>
+    <li><b>La costa centro-sur es la prioridad para la preparación.</b> Allí ocurrieron los
+    6 sismos M≥7 superficiales del periodo, el tipo de terremoto que en este análisis
+    generó cientos de réplicas.</li>
+  </ol>
+  <h3>Limitaciones y consideraciones éticas</h3>
+  <ul>
+    <li>Las réplicas se estiman con una ventana fija (90 días y 300 km), no con un método formal
+    de separación de réplicas (<i>declustering</i>): la relación pico–sismo principal es una asociación.</li>
+    <li>Las zonas se definen solo por latitud: no distinguen costa, sierra y selva.</li>
+    <li>Se usa el catálogo internacional del USGS; el Instituto Geofísico del Perú (IGP) registra
+    más sismos pequeños. Las magnitudes mezclan escalas (mayoría <i>mb</i>) y 2026 llega al 15/12.</li>
+    <li>Este análisis describe el pasado: <b>no predice sismos</b>. Los resultados deben comunicarse
+    sin alarmismo y citando la fuente. Los datos no contienen información personal.</li>
+  </ul>
+</section>
+
+<section id="metodo">
+  <h2>Cómo se hizo</h2>
+  <p>Todo el proceso es reproducible con cinco scripts de Python:
+  obtener (<code>01_obtener.py</code>) → limpiar (<code>02_limpiar.py</code>) →
+  analizar (<code>03_analizar.py</code>) → visualizar (<code>04_visualizar.py</code>) →
+  publicar (<code>05_publicar.py</code>). Esta página se genera automáticamente a partir de los
+  resultados del código. Librerías: pandas, NumPy, Matplotlib, Plotly y kaleido. El proyecto se
+  estructuró con la skill <i>inicia-tu-proyecto-datos</i> y se desarrolló con apoyo de Claude Code,
+  revisando cada etapa.</p>
+  <p><a class="boton" href="https://github.com/lisuloe/sismos-peru">Ver código y datos en GitHub</a></p>
+</section>
+
+</main>
+
+<footer><div class="contenedor">
+  <p><b>Fuente:</b> U.S. Geological Survey. (2026). <i>Earthquake catalog (ComCat), FDSN Event Web
+  Service</i> [Conjunto de datos]. <a href="https://earthquake.usgs.gov/fdsnws/event/1/">https://earthquake.usgs.gov/fdsnws/event/1/</a></p>
+  <p>Luis Rodríguez Ruiz · Trabajo final · Fundamentos de Ciencia de Datos · ISIL · 2026-20</p>
+</div></footer>
+</body>
+</html>
