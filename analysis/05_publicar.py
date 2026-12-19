@@ -166,6 +166,19 @@ def construir_html(est: dict, resumen: dict, m7: pd.DataFrame, mensual: pd.DataF
     medianas_mag = [z["magnitud_mediana"] for z in p3["por_zona"]]
     sup = "Superficial (<70 km)"
     svg_sismo, picos_movil = sismograma(mensual, picos)
+    cambio = p1["cambio_desde_2013"]
+    zona_m7_prof = m7_prof["zona"].iloc[0]
+    nombre_repetido = p2["ciudades_en_las_tres_zonas"][0]
+    n_anios = mensual["mes"].str[:4].nunique()
+
+    # Comprobaciones: si los datos cambian y una frase deja de ser cierta, el script se detiene
+    assert 2 * p4["m7_por_zona"]["Sur"] < p4["total_m7"], "El Sur ya tiene la mayoría de los M≥7"
+    assert 2 * prof["Sur"]["sismos_m6_o_mas"] < total_m6, "El Sur ya tiene la mayoría de los M≥6"
+    assert cambio["mediana_despues"] > cambio["mediana_antes"], "El conteo no subió desde 2013"
+    assert min(atipico["replicas_probables_en_el_anio"], altos[0]["replicas_probables_en_el_anio"]) > 100
+    assert clase["Norte"][sup] == max(c[sup] for c in clase.values()), "El Norte no es el más superficial"
+    assert not ((m7_sup["zona"] == "Norte").any()), "Hay un M≥7 superficial en el Norte"
+    assert m7_prof["zona"].nunique() == 1 and m7_prof["localidad"].nunique() == 1
 
     def frase_pico(p: dict) -> str:
         return (f"<b>{p['anio']}</b> · {num(p['sismos_del_anio'])} sismos. Sismo principal: "
@@ -284,27 +297,57 @@ def construir_html(est: dict, resumen: dict, m7: pd.DataFrame, mensual: pd.DataF
     contenido["hallazgos"] = f"""
       <h2>Hallazgos</h2>
       <ol class="respuesta">
-        <li><b>El Sur es la zona más activa.</b> Concentra el {zonas['Sur']['pct_del_total']:.1f}% de los sismos,
-        {top10_sur} de las 10 ciudades de referencia con más sismos, {p4['m7_por_zona']['Sur']} de los
-        {p4['total_m7']} sismos M≥7 y {prof['Sur']['sismos_m6_o_mas']} de los {total_m6} sismos M≥6.</li>
-        <li><b>Los dos años más altos se explican por terremotos grandes y superficiales.</b> Las réplicas
-        probables de Arequipa {atipico['anio']} y {escape(altos[0]['ciudad_principal'])} {altos[0]['anio']}
-        representan el {atipico['pct_del_anio']:.0f}% y el {altos[0]['pct_del_anio']:.0f}% de los sismos de su año;
-        las del sismo profundo de {altos[1]['anio']}, solo el {altos[1]['pct_del_anio']:.0f}%.</li>
-        <li><b>La costa centro-sur es la prioridad para la preparación.</b> Allí ocurrieron los
-        {len(m7_sup)} sismos M≥7 superficiales del periodo, el tipo de terremoto que en este análisis
-        generó cientos de réplicas.</li>
+        <li><b>El Sur es la zona con más sismos, aunque no concentra la mayoría de los más fuertes.</b>
+        Tiene el {zonas['Sur']['pct_del_total']:.1f}% de los sismos y {top10_sur} de las 10 ciudades de
+        referencia con más sismos. En los sismos fuertes su peso es menor: {p4['m7_por_zona']['Sur']} de los
+        {p4['total_m7']} M≥7 y {prof['Sur']['sismos_m6_o_mas']} de los {total_m6} M≥6, cerca de la mitad.</li>
+        <li><b>Los dos años con más sismos coinciden con grandes terremotos superficiales y sus réplicas.</b>
+        Las réplicas probables de {escape(atipico['ciudad_principal'])} {atipico['anio']}
+        (M{atipico['magnitud_principal']:.1f}) y {escape(altos[0]['ciudad_principal'])} {altos[0]['anio']}
+        (M{altos[0]['magnitud_principal']:.1f}) son el {atipico['pct_del_anio']:.0f}% y el
+        {altos[0]['pct_del_anio']:.0f}% de los sismos de su año. Tras el sismo profundo de {altos[1]['anio']}
+        ({altos[1]['profundidad_principal_km']:.0f} km) fueron solo el {altos[1]['pct_del_anio']:.0f}%.
+        Fuera de esos picos, el conteo anual es más alto desde {cambio['anio_corte']} (mediana de
+        {cambio['mediana_despues']:.0f} sismos por año frente a {cambio['mediana_antes']:.0f} en
+        {mensual['mes'].iloc[0][:4]}–{cambio['anio_corte'] - 1});
+        podría deberse a cambios en la detección, y este análisis no permite confirmarlo.</li>
+        <li><b>La costa centro-sur es la prioridad para la preparación.</b> Frente a Ica y Arequipa
+        ({escape(ciudades_m7_sup)}) ocurrieron los {len(m7_sup)} sismos M≥7 superficiales del periodo, y los
+        dos más fuertes dejaron más de un centenar de réplicas cada uno
+        ({num(atipico['replicas_probables_en_el_anio'])} y {num(altos[0]['replicas_probables_en_el_anio'])}
+        réplicas probables). El Norte tiene la mayor proporción de sismos superficiales
+        ({clase['Norte'][sup]:.1f}%), pero ninguno de ellos llegó a magnitud 7.</li>
       </ol>
-      <h3>Limitaciones y consideraciones éticas</h3>
+      <h3>Limitaciones</h3>
       <ul class="lista">
-        <li>Las réplicas se estiman con una ventana fija (90 días y 300 km), no con un método formal
-        de separación de réplicas (<i>declustering</i>): la relación pico–sismo principal es una asociación.</li>
-        <li>Las zonas se definen solo por latitud: no distinguen costa, sierra y selva.</li>
-        <li>Se usa el catálogo internacional del USGS; el Instituto Geofísico del Perú (IGP) registra
-        más sismos pequeños. Las magnitudes mezclan escalas (mayoría <i>mb</i>) y 2026 llega al 15/12.</li>
-        <li>Este análisis describe el pasado: <b>no predice sismos</b>. Los resultados deben comunicarse
-        sin alarmismo y citando la fuente. Los datos no contienen información personal.</li>
-      </ul>"""
+        <li><b>La detección cambia con el tiempo.</b> Desde {cambio['anio_corte']} el catálogo registra más
+        sismos por año que en la década anterior. Podría deberse a cambios en la detección, pero este análisis
+        no permite confirmarlo: la proporción de sismos pequeños (M&lt;4.3) no aumentó
+        ({cambio['pct_m_menor_4_3_antes']:.1f}% antes y {cambio['pct_m_menor_4_3_despues']:.1f}% después).
+        Por eso, comparar años distintos puede tener ese sesgo.</li>
+        <li><b>Las réplicas se estiman con una ventana fija</b> (90 días y 300 km), no con un método formal de
+        separación de réplicas (<i>declustering</i>). La relación entre un pico y su sismo principal es una
+        asociación.</li>
+        <li><b>Las zonas se definen solo por latitud</b> y no distinguen costa, sierra y selva. Por ejemplo,
+        {escape(ciudades_m7_prof)}, en la selva del sureste, queda en el {escape(zona_m7_prof)}.</li>
+        <li><b>La "ciudad de referencia" es la localidad más cercana según el USGS</b>, no la ciudad afectada.
+        En los sismos en el mar es un pueblo costero, y algunos nombres se repiten en el país: por ejemplo,
+        {escape(nombre_repetido)} aparece en las tres zonas.</li>
+        <li><b>El catálogo tiene límites.</b> El USGS es internacional y el Instituto Geofísico del Perú (IGP)
+        registra más sismos pequeños. Las magnitudes mezclan escalas (la mayoría <i>mb</i>) y 2026 llega solo
+        hasta el 15/12.</li>
+        <li><b>{n_anios} años es poco para los grandes sismos.</b> Solo hubo {p4['total_m7']} de magnitud 7 o
+        más, y los terremotos grandes se repiten en escalas de décadas o siglos.</li>
+        <li><b>Se mide la amenaza, no el riesgo.</b> El análisis no considera dónde vive la gente, ni el tipo
+        de suelo, ni la calidad de las construcciones. Además, describe el pasado y <b>no predice sismos</b>.</li>
+      </ul>
+      <h3>Consideración ética</h3>
+      <p>Un análisis de sismos puede generar alarma o una falsa tranquilidad si se comunica mal. Por eso los
+      resultados se presentan sin alarmismo, citando la fuente, y aclarando dos cosas. Primero, una ciudad de
+      referencia con muchos sismos no es necesariamente un lugar más peligroso para vivir, y señalarla así
+      estigmatizaría a esa comunidad. Segundo, que una zona tenga menos sismos registrados no significa que
+      esté libre de riesgo: Lima, por ejemplo, es la ciudad más poblada del país. Los datos son públicos, no
+      contienen información personal, y el uso de IA en el proyecto queda declarado.</p>"""
 
     contenido["metodo"] = f"""
       <h2>Cómo se hizo</h2>

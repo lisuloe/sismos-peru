@@ -27,11 +27,20 @@ Proyecto de ciencia de datos del curso **Fundamentos de Ciencia de Datos (ISIL, 
 Cita (APA): U.S. Geological Survey. (2026). *Earthquake catalog (ComCat), FDSN Event Web Service* [Conjunto de datos]. https://earthquake.usgs.gov/fdsnws/event/1/
 
 ## Principales hallazgos
-1. **El Sur es la zona más activa:** 57.0 % de los sismos, 9 de las 10 ciudades de referencia con más sismos y 7 de los 15 sismos de magnitud ≥ 7.
-2. **Solo 2001 es un año atípico** (526 sismos; umbral Q3 + 1.5·IQR = 365.2). Sus réplicas probables tras el terremoto de Arequipa (M8.4, superficial) son el 65 % del año. En 2007 (Pisco, M8.0) fueron el 45 %; en 2021 (sismo profundo de 126 km), solo el 2 %.
-3. **Los 6 sismos de magnitud ≥ 7 superficiales ocurrieron frente a la costa centro-sur** (Arequipa, Punta de Bombón, Pisco, Atiquipa).
+1. **El Sur es la zona con más sismos, aunque no concentra la mayoría de los más fuertes.** Tiene el 57.0 % de los sismos y 9 de las 10 ciudades de referencia con más sismos. En los sismos fuertes su peso es menor: 7 de los 15 M≥7 y 32 de los 65 M≥6, cerca de la mitad.
+2. **Los dos años con más sismos coinciden con grandes terremotos superficiales y sus réplicas.** Solo 2001 es atípico (526 sismos; umbral Q3 + 1.5·IQR = 365.2). Las réplicas probables de Arequipa 2001 (M8.4) y Pisco 2007 (M8.0) son el 65 % y el 45 % de los sismos de su año. Tras el sismo profundo de 2021 (126 km) fueron solo el 2 %. Fuera de esos picos, el conteo anual es más alto desde 2013 (mediana de 239 sismos por año frente a 158 en 2000–2012); podría deberse a cambios en la detección, y este análisis no permite confirmarlo.
+3. **La costa centro-sur es la prioridad para la preparación.** Frente a Ica y Arequipa (Arequipa, Punta de Bombón, Pisco, Atiquipa) ocurrieron los 6 sismos M≥7 superficiales del periodo, y los dos más fuertes dejaron más de un centenar de réplicas cada uno (343 y 154 réplicas probables). El Norte tiene la mayor proporción de sismos superficiales (63.0 %), pero ninguno de ellos llegó a magnitud 7.
 
-Limitaciones: réplicas estimadas con una ventana fija (90 días, 300 km); zonas definidas solo por latitud; catálogo internacional (el IGP registra más sismos pequeños); escalas de magnitud mezcladas.
+**Limitaciones:**
+- La detección cambia con el tiempo: desde 2013 hay más sismos por año; podría deberse a cambios en la detección, pero no se puede confirmar (la proporción de sismos M<4.3 no aumentó: 25.8 % antes y 24.6 % después).
+- Réplicas estimadas con una ventana fija (90 días y 300 km), sin *declustering*: la relación pico–sismo principal es una asociación.
+- Zonas definidas solo por latitud (Iñapari, en la selva del sureste, queda en el Centro).
+- La ciudad de referencia es la localidad más cercana según el USGS, no la afectada; algunos nombres se repiten (San Juan aparece en las tres zonas).
+- Catálogo internacional (el IGP registra más sismos pequeños), escalas de magnitud mezcladas (mayoría `mb`) y 2026 llega al 15/12.
+- 27 años es poco para los grandes sismos: solo hubo 15 de magnitud 7 o más.
+- Se mide la amenaza, no el riesgo (población, suelo, construcciones); el análisis no predice sismos.
+
+**Consideración ética:** los resultados se presentan sin alarmismo y citando la fuente. Una ciudad de referencia con muchos sismos no es necesariamente más peligrosa para vivir, y señalarla así estigmatizaría a esa comunidad; una zona con menos sismos registrados no está libre de riesgo (Lima es la ciudad más poblada del país). Los datos son públicos, sin información personal, y el uso de IA queda declarado.
 
 ## Estructura
 ```

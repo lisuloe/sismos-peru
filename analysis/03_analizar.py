@@ -24,6 +24,8 @@ ORDEN_PROFUNDIDAD = ["Superficial (<70 km)", "Intermedio (70-300 km)", "Profundo
 
 DIAS_VENTANA = 90   # días después del sismo principal para contar réplicas probables
 RADIO_KM = 300      # distancia máxima al epicentro principal
+ANIO_CORTE = 2013   # desde este año el conteo anual es más alto (ver gráfico G1)
+ANIO_INCOMPLETO = 2026  # el catálogo llega solo al 15/12/2026
 
 
 def distancia_km(lat1, lon1, lat2, lon2):
@@ -119,6 +121,26 @@ def pregunta_1(df: pd.DataFrame) -> dict:
     picos = pd.DataFrame(filas)
     guardar(picos, "p1_anios_con_mas_sismos.csv")
 
+    # Cambio de nivel desde 2013: mediana anual antes y después, sin los dos años
+    # con más sismos (2001 y 2007, inflados por réplicas) ni 2026 (incompleto).
+    excluidos = conteo.nlargest(2, "sismos")["anio"].tolist() + [ANIO_INCOMPLETO]
+    base = conteo[~conteo["anio"].isin(excluidos)]
+    antes = base[base["anio"] < ANIO_CORTE]["sismos"]
+    despues = base[base["anio"] >= ANIO_CORTE]["sismos"]
+    # Si fuera solo mejor detección, esperaríamos más sismos pequeños: se compara su proporción
+    pequenos_antes = 100 * (df.loc[df["anio"] < ANIO_CORTE, "mag"] < 4.3).mean()
+    pequenos_despues = 100 * (df.loc[df["anio"] >= ANIO_CORTE, "mag"] < 4.3).mean()
+    cambio = {
+        "anio_corte": ANIO_CORTE,
+        "anios_excluidos": [int(a) for a in excluidos],
+        "mediana_antes": float(antes.median()),
+        "mediana_despues": float(despues.median()),
+        "pct_m_menor_4_3_antes": round(pequenos_antes, 1),
+        "pct_m_menor_4_3_despues": round(pequenos_despues, 1),
+    }
+    print(f"  Mediana anual {conteo['anio'].min()}-{ANIO_CORTE - 1}: {cambio['mediana_antes']:.0f} · "
+          f"{ANIO_CORTE}-{ANIO_INCOMPLETO - 1}: {cambio['mediana_despues']:.0f} (sin {excluidos})")
+
     return {
         "media_anual": round(media, 1),
         "mediana_anual": float(mediana),
@@ -129,6 +151,7 @@ def pregunta_1(df: pd.DataFrame) -> dict:
         "sismos_anio_min": int(conteo["sismos"].min()),
         "anios_atipicos": conteo.loc[conteo["atipico"], "anio"].astype(int).tolist(),
         "anios_con_mas_sismos": filas,
+        "cambio_desde_2013": cambio,
         "nota": "2026 llega hasta el 15/12/2026 (año casi completo).",
     }
 
@@ -159,6 +182,9 @@ def pregunta_2(df: pd.DataFrame) -> dict:
         "pct_top10_del_total": round(top10["pct_del_total"].sum(), 1),
         "ciudades_distintas": int(con_ciudad["localidad"].nunique()),
         "sismos_sin_ciudad": int((~df["tiene_ciudad"]).sum()),
+        # Nombres de ciudad que aparecen en las tres zonas: son lugares distintos con el mismo nombre
+        "ciudades_en_las_tres_zonas": sorted(
+            con_ciudad.groupby("localidad")["zona"].nunique().loc[lambda s: s == 3].index.tolist()),
     }
 
 

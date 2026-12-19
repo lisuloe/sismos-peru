@@ -75,6 +75,18 @@
         "sigue_atipico_sin_replicas": false
       }
     ],
+    "cambio_desde_2013": {
+      "anio_corte": 2013,
+      "anios_excluidos": [
+        2001,
+        2007,
+        2026
+      ],
+      "mediana_antes": 158.0,
+      "mediana_despues": 239.0,
+      "pct_m_menor_4_3_antes": 25.8,
+      "pct_m_menor_4_3_despues": 24.6
+    },
     "nota": "2026 llega hasta el 15/12/2026 (año casi completo)."
   },
   "p2": {
@@ -159,7 +171,10 @@
     ],
     "pct_top10_del_total": 25.2,
     "ciudades_distintas": 499,
-    "sismos_sin_ciudad": 143
+    "sismos_sin_ciudad": 143,
+    "ciudades_en_las_tres_zonas": [
+      "San Juan"
+    ]
   },
   "p3": {
     "por_zona": [
