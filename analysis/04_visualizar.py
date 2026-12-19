@@ -5,6 +5,7 @@ Genera los gráficos de las preguntas P1-P4 a partir de los datos limpios y
 de las tablas de outputs/ (creadas por 03_analizar.py):
   - outputs/graficos/*.png   -> imágenes para el informe PDF
   - outputs/graficos/*.html  -> versiones interactivas (Plotly) para la página
+G1 (P1), G2 mapa (P2 y P4), G3 (P2), G4 y G5 (P3), G6 corte de profundidad (P4).
 
 Ejecutar desde la raíz del proyecto:
     py analysis/04_visualizar.py
@@ -19,6 +20,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVO_CLEAN = RAIZ / "data" / "clean" / "sismos_peru_clean.csv"
@@ -326,6 +328,112 @@ def grafico_p3(df: pd.DataFrame, est: dict) -> None:
     guardar_html(fig, "g5_boxplot_profundidad.html")
 
 
+# ---------------------------------------------------------------------------
+# G6 - P4: corte de profundidad por zona (longitud vs. profundidad)
+# ---------------------------------------------------------------------------
+def etiquetas_m7(m7_zona: pd.DataFrame) -> list:
+    """Una etiqueta por ciudad: si hay varios M≥7 en la misma ciudad se agrupan."""
+    etiquetas = []
+    for localidad, grupo in m7_zona.groupby("localidad", sort=False):
+        lon, prof = grupo["longitude"].mean(), grupo["depth"].mean()
+        if len(grupo) > 1:
+            mags = f"M{grupo['mag'].min():.1f}–{grupo['mag'].max():.1f}"
+            texto = f"{localidad} ×{len(grupo)}\n{mags}"
+        else:
+            fila = grupo.iloc[0]
+            nombre = localidad if localidad != "Descripción regional" else "Sin ciudad"
+            texto = f"{nombre}\nM{fila['mag']:.1f} · {fila['fecha_local'].year}"
+        etiquetas.append((lon, prof, texto))
+    etiquetas.sort(key=lambda e: e[0])  # de oeste a este
+    return etiquetas
+
+
+def grafico_p4_perfil(df: pd.DataFrame) -> None:
+    print("\n[G6] Corte de profundidad por zona (P4)")
+    m7 = df[df["mag"] >= 7]
+    lon_min, lon_max, prof_max = -82.5, -68, 720
+    titulo = ("P4. Corte de profundidad por zona: dónde y a qué profundidad "
+              "ocurrieron los sismos de magnitud 7 o más")
+
+    # --- PNG: tres paneles apilados (Norte, Centro, Sur) con el mismo eje ---
+    fig, ejes = plt.subplots(3, 1, figsize=(11, 10), sharex=True, sharey=True)
+    for ax, zona in zip(ejes, ORDEN_ZONAS):
+        d = df[df["zona"] == zona]
+        mz = m7[m7["zona"] == zona]
+        ax.scatter(d["longitude"], d["depth"], s=7, color=COLOR_ZONA[zona], alpha=0.35,
+                   linewidths=0, zorder=2)
+        ax.scatter(mz["longitude"], mz["depth"], s=170, marker="*", color=TINTA,
+                   edgecolors="white", linewidths=1, zorder=4)
+        for limite in (70, 300):
+            ax.axhline(limite, color=TINTA_SEC, lw=0.8, ls="--", zorder=1)
+        # Nombre de cada clase de profundidad en el borde derecho
+        for y, clase in ((35, "Superficial"), (185, "Intermedio"), (510, "Profundo")):
+            ax.text(lon_max - 0.1, y, clase, ha="right", va="center", fontsize=8.5, color=TINTA_SEC,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+        # Etiquetas de los M≥7, alternando arriba y abajo para que no se crucen
+        for i, (lon, prof, texto) in enumerate(etiquetas_m7(mz)):
+            arriba = i % 2 == 0 or prof > 450  # los profundos, siempre arriba (abajo no hay espacio)
+            ax.annotate(texto, xy=(lon, prof), xytext=(0, 14 if arriba else -14),
+                        textcoords="offset points", ha="center",
+                        va="bottom" if arriba else "top", fontsize=8, color=TINTA,
+                        linespacing=1.1, zorder=5,
+                        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
+        ax.set_title(f"Zona {zona}: {len(d):,} sismos, {len(mz)} de magnitud 7 o más",
+                     loc="left", fontsize=10.5)
+        ax.set_ylabel("Profundidad (km)")
+        ax.grid(color=GRILLA, zorder=0)
+    ejes[0].set_ylim(prof_max, -170)  # eje invertido: más abajo = más profundo
+    ejes[0].set_yticks([0, 70, 300, 600])
+    ejes[0].set_xlim(lon_min, lon_max)
+    ejes[-1].set_xlabel("Longitud (°)  ·  oeste: océano Pacífico y costa  →  este: Andes y selva")
+    fig.suptitle(titulo, x=0.01, ha="left", fontsize=13, fontweight="bold")
+    fig.text(0.01, 0.035, "Cada punto es un sismo; las estrellas negras son los sismos de magnitud 7 o más. "
+                          "Líneas punteadas: 70 y 300 km.", fontsize=8.5, color=TINTA_SEC)
+    pie_de_fuente(fig)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.97))
+    guardar_png(fig, "g6_perfil_profundidad.png")
+
+    # --- HTML: mismos tres paneles, con información al pasar el mouse ---
+    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.06,
+                        subplot_titles=[f"Zona {z}: {(df['zona'] == z).sum():,} sismos, "
+                                        f"{(m7['zona'] == z).sum()} de magnitud 7 o más"
+                                        for z in ORDEN_ZONAS])
+    for fila, zona in enumerate(ORDEN_ZONAS, start=1):
+        d = df[df["zona"] == zona]
+        mz = m7[m7["zona"] == zona]
+        fig.add_trace(go.Scattergl(
+            x=d["longitude"], y=d["depth"], mode="markers", name=zona, showlegend=False,
+            marker=dict(size=4, color=COLOR_ZONA[zona], opacity=0.45),
+            customdata=d[["fecha_local", "mag", "localidad"]],
+            hovertemplate=("%{customdata[2]}<br>%{customdata[0]|%d/%m/%Y}<br>Magnitud %{customdata[1]}"
+                           "<br>Profundidad %{y:.0f} km<extra>" + zona + "</extra>"),
+        ), row=fila, col=1)
+        fig.add_trace(go.Scatter(
+            x=mz["longitude"], y=mz["depth"], mode="markers", showlegend=fila == 1,
+            name="Magnitud 7 o más",
+            marker=dict(symbol="star", size=16, color=TINTA, line=dict(width=1, color="white")),
+            customdata=mz[["fecha_local", "mag", "localidad"]],
+            hovertemplate=("<b>M%{customdata[1]}</b> · %{customdata[2]}<br>%{customdata[0]|%d/%m/%Y}"
+                           "<br>Profundidad %{y:.0f} km<extra>M≥7</extra>"),
+        ), row=fila, col=1)
+        for i, (lon, prof, texto) in enumerate(etiquetas_m7(mz)):
+            arriba = i % 2 == 0 or prof > 450
+            fig.add_annotation(x=lon, y=prof, text=texto.replace("\n", "<br>"), showarrow=False,
+                               yshift=24 if arriba else -24, font=dict(size=10),
+                               bgcolor="rgba(255,255,255,0.85)", row=fila, col=1)
+        for limite in (70, 300):
+            fig.add_hline(y=limite, line_dash="dash", line_color=TINTA_SEC, line_width=1,
+                          row=fila, col=1)
+        fig.update_yaxes(title_text="Profundidad (km)", range=[prof_max, -170],
+                         tickvals=[0, 70, 300, 600], row=fila, col=1)
+    fig.update_xaxes(range=[lon_min, lon_max])
+    fig.update_xaxes(title_text="Longitud (°) · oeste: océano Pacífico y costa → este: Andes y selva",
+                     row=3, col=1)
+    fig.update_layout(title=titulo, height=900,
+                      legend=dict(orientation="h", x=1, xanchor="right", y=1.06))
+    guardar_html(fig, "g6_perfil_profundidad.html")
+
+
 def main() -> None:
     GRAFICOS.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(ARCHIVO_CLEAN, parse_dates=["fecha_local"])
@@ -334,6 +442,7 @@ def main() -> None:
     grafico_mapa(df)
     grafico_p2_ciudades(est)
     grafico_p3(df, est)
+    grafico_p4_perfil(df)
 
 
 if __name__ == "__main__":

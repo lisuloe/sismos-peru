@@ -160,6 +160,8 @@ def construir_html(est: dict, resumen: dict, m7: pd.DataFrame, mensual: pd.DataF
     top10_sur = sum(1 for c in p2["top10_ciudades"] if c["zona"] == "Sur")
     m7_sup = m7[m7["clase_profundidad"].str.startswith("Superficial")]
     ciudades_m7_sup = ", ".join(dict.fromkeys(m7_sup["localidad"]))
+    m7_prof = m7[m7["clase_profundidad"].str.startswith("Profundo")]
+    ciudades_m7_prof = ", ".join(dict.fromkeys(m7_prof["localidad"]))
     total_m6 = sum(z["sismos_m6_o_mas"] for z in p3["por_zona"])
     medianas_mag = [z["magnitud_mediana"] for z in p3["por_zona"]]
     sup = "Superficial (<70 km)"
@@ -267,6 +269,16 @@ def construir_html(est: dict, resumen: dict, m7: pd.DataFrame, mensual: pd.DataF
       {p4['m7_por_clase_profundidad']['Profundo (>300 km)']} profundos.</p>
       <p><b>Todos los superficiales ocurrieron frente a la costa centro-sur</b> ({escape(ciudades_m7_sup)}).
       En el <a href="#p2">mapa de P2</a> aparecen como estrellas negras.</p>
+      <h3>Corte de profundidad</h3>
+      <p>Este gráfico mira el país "de perfil": de oeste (mar) a este (selva) en el eje horizontal y la
+      profundidad hacia abajo. En las tres zonas los sismos se hacen más profundos hacia el este, porque
+      siguen a la placa de Nazca que se hunde bajo el continente. Los M≥7 superficiales están en el lado
+      de la costa; los intermedios, más al interior; y los {len(m7_prof)} profundos
+      ({escape(ciudades_m7_prof)}) en el extremo este.</p>
+      {grafico("g6_perfil_profundidad.html", 900, "Corte de profundidad por zona")}
+      <p class="nota">Pasa el mouse sobre una estrella para ver la fecha, la magnitud y la profundidad.
+      Las zonas se separan por latitud, así que cada panel es una franja del país vista de lado.</p>
+      <h3>Los {p4['total_m7']} sismos de magnitud 7 o más</h3>
       {tabla_m7(m7)}"""
 
     contenido["hallazgos"] = f"""
