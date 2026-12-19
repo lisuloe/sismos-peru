@@ -39,7 +39,7 @@ data/raw/        CSV original del USGS (no se modifica) y metadatos de la descar
 data/clean/      CSV limpio generado por 02_limpiar.py
 analysis/        01_obtener.py → 02_limpiar.py → 03_analizar.py → 04_visualizar.py → 05_publicar.py
 outputs/         tablas (CSV/JSON) y gráficos (PNG para el informe, HTML interactivos)
-docs/            página publicada en GitHub Pages (generada por 05_publicar.py)
+docs/            página publicada en GitHub Pages (generada por 05_publicar.py): una vista por sección con pestañas
 especificacion.md, datos.md, AGENTS.md, memory.md   documentación del proyecto
 ```
 

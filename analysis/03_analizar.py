@@ -79,6 +79,13 @@ def pregunta_1(df: pd.DataFrame) -> dict:
     conteo["atipico"] = conteo["sismos"] > umbral
     guardar(conteo, "p1_conteo_anual.csv")
 
+    # Conteo mensual (incluye los meses sin sismos), usado en el sismograma de la página
+    meses = pd.period_range("2000-01", df["fecha_local"].max().strftime("%Y-%m"), freq="M")
+    mensual = (df["fecha_local"].dt.to_period("M").value_counts()
+               .reindex(meses, fill_value=0).rename("sismos").rename_axis("mes").reset_index())
+    mensual["mes"] = mensual["mes"].astype(str)
+    guardar(mensual, "p1_conteo_mensual.csv")
+
     # Los 3 años con más sismos: el atípico (si lo hay) y los "años altos" como contexto
     filas = []
     for anio in conteo.nlargest(3, "sismos")["anio"]:
