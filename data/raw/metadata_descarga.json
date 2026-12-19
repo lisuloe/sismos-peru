@@ -1,0 +1,33 @@
+{
+  "fuente": "U.S. Geological Survey (USGS) - FDSN Event Web Service",
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2000-01-01&endtime=2026-12-19&minlatitude=-18.5&maxlatitude=0&minlongitude=-82&maxlongitude=-68&minmagnitude=4&orderby=time-asc",
+  "fecha_descarga_utc": "2026-12-19T21:08:10+00:00",
+  "filas": 6938,
+  "columnas": 22,
+  "nombres_columnas": [
+    "time",
+    "latitude",
+    "longitude",
+    "depth",
+    "mag",
+    "magType",
+    "nst",
+    "gap",
+    "dmin",
+    "rms",
+    "net",
+    "id",
+    "updated",
+    "place",
+    "type",
+    "horizontalError",
+    "depthError",
+    "magError",
+    "magNst",
+    "status",
+    "locationSource",
+    "magSource"
+  ],
+  "primer_sismo_utc": "2000-01-06T21:37:49.760Z",
+  "ultimo_sismo_utc": "2026-12-16T02:43:53.043Z"
+}
