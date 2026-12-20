@@ -32,6 +32,7 @@ PERIODO = "2026-20"
 FECHA = "19 de diciembre de 2026"
 URL_REPO = "https://github.com/lisuloe/sismos-peru"
 URL_PAGINA = "https://lisuloe.github.io/sismos-peru/"
+URL_MEMORIA = URL_REPO + "/blob/main/memory.md"  # registro del trabajo con IA
 URL_API = "https://earthquake.usgs.gov/fdsnws/event/1/"
 URL_VIDEO = "https://youtu.be/fHnP0UzTs2A"  # enlace del video (YouTube, no listado)
 
@@ -329,6 +330,7 @@ IA, lo que se aceptó o cambió y cómo se comprobó.</p>
 <table class="enlaces">
 <tr><td>Repositorio de GitHub (código y datos)</td><td><a href="{URL_REPO}">{URL_REPO}</a></td></tr>
 <tr><td>Página publicada con los resultados</td><td><a href="{URL_PAGINA}">{URL_PAGINA}</a></td></tr>
+<tr><td>Registro del trabajo con IA (<code>memory.md</code>)</td><td><a href="{URL_MEMORIA}">{URL_MEMORIA}</a></td></tr>
 </table>
 <p><b>Referencia.</b> U.S. Geological Survey. (2026). <i>Earthquake catalog (ComCat), FDSN Event Web
 Service</i> [Conjunto de datos]. <a href="{URL_API}">{URL_API}</a></p>
