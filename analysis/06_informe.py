@@ -33,7 +33,7 @@ FECHA = "19 de diciembre de 2026"
 URL_REPO = "https://github.com/lisuloe/sismos-peru"
 URL_PAGINA = "https://lisuloe.github.io/sismos-peru/"
 URL_API = "https://earthquake.usgs.gov/fdsnws/event/1/"
-URL_VIDEO = ""  # pegar aquí el enlace del video y volver a ejecutar el script
+URL_VIDEO = "https://youtu.be/fHnP0UzTs2A"  # enlace del video (YouTube, no listado)
 
 EDGE = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
         Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe")]

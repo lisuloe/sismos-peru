@@ -1,6 +1,7 @@
 ﻿# Sismos en el Perú, 2000–2026
 
 **Página con los resultados:** https://lisuloe.github.io/sismos-peru/
+**Video de presentación:** https://youtu.be/fHnP0UzTs2A
 
 Proyecto de ciencia de datos del curso **Fundamentos de Ciencia de Datos (ISIL, 2026-20)**.
 
